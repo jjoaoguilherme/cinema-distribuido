@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cinema • Sistemas Distribuídos</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+<header><span class="eyebrow">SISTEMAS DISTRIBUÍDOS / DEMONSTRAÇÃO</span>
+  <h1>Uma sala. 48 assentos.</h1>
+  <p>Concorrência, persistência e comprovantes em uma sessão fixa de cinema.</p>
+</header>
+<main>
+  <section aria-labelledby="room-title">
+    <h2 id="room-title">01 / Sala de cinema</h2>
+    <p class="screen">TELA</p>
+    <div id="seats" class="seats" aria-label="Mapa de assentos"></div>
+    <p class="legend">Livre: claro · Selecionado: azul · Reservado: cinza</p>
+    <form id="booking">
+      <label>Seu nome<input id="name" required maxlength="80" autocomplete="name" placeholder="Nome para a reserva"></label>
+      <button id="reserve" type="submit">Reservar assento</button>
+    </form>
+    <p id="booking-result" role="status" aria-live="polite">Selecione um assento livre.</p>
+  </section>
+  <section aria-labelledby="reservations-title">
+    <h2 id="reservations-title">02 / Reservas e comprovantes</h2>
+    <p>Dados persistidos no sistema. Atualização a cada 2 segundos.</p>
+    <p id="connection" role="status"></p>
+    <div id="reservations"></div>
+  </section>
+  <section aria-labelledby="race-title">
+    <h2 id="race-title">03 / Teste de concorrência</h2>
+    <p>20 tentativas HTTP para o mesmo assento. Este teste cria uma reserva real e ocupa o assento.</p>
+    <label>Assento livre<select id="race-seat"></select></label>
+    <button id="race" type="button">Disputar com 20 tentativas</button>
+    <p id="race-result" role="status" aria-live="polite">Aguardando execução.</p>
+  </section>
+</main>
+<footer>Projeto acadêmico · Uma sessão fixa · Sem pagamento ou cancelamento</footer>
+</body>
+</html>

@@ -25,11 +25,37 @@ Reservas têm consistência forte por restrição única no banco. Comprovantes
 têm consistência eventual. Entrega de mensagens pelo menos uma vez.
 Não há cluster, replicação nem failover de banco.
 
-## Execução inicial
+## Executar a Entrega 1
 
-Requer Python 3.12 ou superior. Os próximos commits adicionam o protótipo,
-a página e as instruções verificadas. A tag `entrega-1` preservará o SQLite;
-a versão final substituirá essa persistência por PostgreSQL.
+Requer Python 3.12 ou superior. No Windows use `.venv\Scripts\python`;
+no Linux/macOS use `.venv/bin/python` no lugar de `python` após criar o venv.
+
+```sh
+python -m venv .venv
+python -m pip install -r requirements-dev.txt
+python -m cinema
+# Abra http://localhost:5000
+python -m scripts.concurrency --seat A1
+python -m pytest -q
+```
+
+Ative o venv antes dos comandos (`.venv\Scripts\Activate.ps1` no PowerShell,
+`source .venv/bin/activate` no Linux). A disputa exige assento livre e o ocupa.
+O banco `cinema.db` é criado automaticamente e preservado entre reinícios.
+Para apagar dados, pare a aplicação e remova explicitamente esse arquivo.
+`DATABASE_PATH` pode apontar para outro arquivo SQLite.
+
+A aplicação usa um único processo com threads do Flask. `cinema/db.py`
+protege a gravação com `threading.Lock`; a coluna `seat UNIQUE` impede
+duplicação também no banco. Reserva e comprovante são gravados juntos.
+O servidor de desenvolvimento é suficiente apenas para esta demonstração.
+
+Validação local: Python 3.14.10 / Windows, teste HTTP com 20 threads em
+assento livre: 1 aceite, 19 conflitos, 0 erros. Os testes usam banco temporário,
+verificam persistência, comprovante e entradas inválidas.
+
+Esta versão será preservada na tag `entrega-1`. Use `git switch --detach entrega-1`
+para acessá-la. A evolução final substituirá SQLite por PostgreSQL.
 
 O paralelismo será uma simulação de chegada de grupos com assentos contíguos,
 sem criar reservas. Serão comparadas as mesmas sementes em execução sequencial
