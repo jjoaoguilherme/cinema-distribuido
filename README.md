@@ -30,7 +30,11 @@ Não há cluster, replicação nem failover de banco.
 Este commit usa PostgreSQL. Defina `DATABASE_URL` antes de `python -m cinema`.
 Os testes PostgreSQL exigem `TEST_DATABASE_URL` apontando para banco descartável:
 eles apagam suas tabelas. Sem essa variável, são explicitamente ignorados.
-O comprovante ainda é síncrono nesta etapa; o próximo commit introduz a outbox.
+A reserva grava a outbox na mesma transação; a thread da API publica com
+confirmação. Defina também `RABBITMQ_URL`. Execute `python -m cinema.consumer`
+em outro processo para emitir os comprovantes. Fila durável, mensagens
+persistentes, ack depois do commit e UNIQUE em receipts.reservation_id permitem
+reentrega sem comprovantes duplicados. A entrega é pelo menos uma vez.
 
 ## Executar a Entrega 1 (na tag)
 

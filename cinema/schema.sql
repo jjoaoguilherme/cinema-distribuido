@@ -11,3 +11,12 @@ CREATE TABLE IF NOT EXISTS receipts (
     reservation_id TEXT NOT NULL UNIQUE REFERENCES reservations(id),
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+CREATE TABLE IF NOT EXISTS outbox (
+    id TEXT PRIMARY KEY,
+    reservation_id TEXT NOT NULL UNIQUE REFERENCES reservations(id),
+    payload JSONB NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    published_at TIMESTAMPTZ
+);
+CREATE INDEX IF NOT EXISTS outbox_pending ON outbox(created_at)
+    WHERE published_at IS NULL;
