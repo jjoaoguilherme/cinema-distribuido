@@ -25,7 +25,14 @@ Reservas têm consistência forte por restrição única no banco. Comprovantes
 têm consistência eventual. Entrega de mensagens pelo menos uma vez.
 Não há cluster, replicação nem failover de banco.
 
-## Executar a Entrega 1
+## Estado da migração
+
+Este commit usa PostgreSQL. Defina `DATABASE_URL` antes de `python -m cinema`.
+Os testes PostgreSQL exigem `TEST_DATABASE_URL` apontando para banco descartável:
+eles apagam suas tabelas. Sem essa variável, são explicitamente ignorados.
+O comprovante ainda é síncrono nesta etapa; o próximo commit introduz a outbox.
+
+## Executar a Entrega 1 (na tag)
 
 Requer Python 3.12 ou superior. No Windows use `.venv\Scripts\python`;
 no Linux/macOS use `.venv/bin/python` no lugar de `python` após criar o venv.

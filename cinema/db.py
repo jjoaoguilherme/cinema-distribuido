@@ -1,42 +1,43 @@
+"""Persistência PostgreSQL: uma conexão e uma transação por operação."""
 import os
-import sqlite3
-import threading
+from pathlib import Path
 import uuid
-from datetime import datetime, timezone
+
+import psycopg
+from psycopg.rows import dict_row
 
 from cinema.domain import SeatConflict
 
-LOCK = threading.Lock()
-
 
 def connect():
-    conn = sqlite3.connect(os.getenv("DATABASE_PATH", "cinema.db"), timeout=15)
-    conn.row_factory = sqlite3.Row
-    return conn
+    return psycopg.connect(os.environ["DATABASE_URL"], row_factory=dict_row,
+                           connect_timeout=5, options="-c statement_timeout=10000")
 
 
 def init_db():
     with connect() as conn:
-        conn.execute("""CREATE TABLE IF NOT EXISTS reservations (
-            id TEXT PRIMARY KEY, name TEXT NOT NULL,
-            seat TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL,
-            receipt_id TEXT NOT NULL UNIQUE)""")
+        conn.execute(Path(__file__).with_name("schema.sql").read_text(encoding="utf-8"))
 
 
 def reserve(name, seat):
-    # Uma trava no processo protege a seção crítica; UNIQUE é a defesa no banco.
-    with LOCK:
-        try:
-            with connect() as conn:
-                row = dict(id=str(uuid.uuid4()), name=name, seat=seat,
-                           created_at=datetime.now(timezone.utc).isoformat(),
-                           receipt_id=str(uuid.uuid4()))
-                conn.execute("INSERT INTO reservations VALUES (:id,:name,:seat,:created_at,:receipt_id)", row)
-            return row
-        except sqlite3.IntegrityError as exc:
+    try:
+        with connect() as conn:
+            row = conn.execute(
+                "INSERT INTO reservations(id,name,seat) VALUES (%s,%s,%s) RETURNING *",
+                (str(uuid.uuid4()), name, seat)).fetchone()
+            receipt_id = str(uuid.uuid4())
+            conn.execute("INSERT INTO receipts(id,reservation_id) VALUES (%s,%s)",
+                         (receipt_id, row["id"]))
+            row["receipt_id"] = receipt_id
+        return row
+    except psycopg.errors.UniqueViolation as exc:
+        if exc.diag.constraint_name == "reservations_seat_key":
             raise SeatConflict from exc
+        raise
 
 
 def reservations():
     with connect() as conn:
-        return [dict(row) for row in conn.execute("SELECT * FROM reservations ORDER BY seat")]
+        return conn.execute("""SELECT r.*, c.id AS receipt_id, c.created_at AS receipt_created_at
+            FROM reservations r LEFT JOIN receipts c ON c.reservation_id=r.id
+            ORDER BY r.seat""").fetchall()
