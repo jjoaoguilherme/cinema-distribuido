@@ -1,8 +1,12 @@
 from flask import Flask, jsonify, render_template, request
 import psycopg
+import threading
 
 from cinema import db
 from cinema.domain import SEATS, SeatConflict, validate_reservation
+from cinema.simulation import benchmark
+
+SIMULATION_LOCK = threading.Lock()
 
 
 def create_app():
@@ -41,5 +45,16 @@ def create_app():
             return jsonify(error=str(exc)), 400
         except SeatConflict:
             return jsonify(error="Este assento já foi reservado. Escolha outro."), 409
+
+    @app.post("/api/performance")
+    def performance():
+        if not SIMULATION_LOCK.acquire(blocking=False):
+            return jsonify(error="Uma simulação já está em andamento. Aguarde."), 409
+        try:
+            # Retrato único, sem manter transação aberta durante o cálculo.
+            occupied = {row["seat"] for row in db.reservations()}
+            return jsonify(benchmark([s for s in SEATS if s not in occupied]))
+        finally:
+            SIMULATION_LOCK.release()
 
     return app

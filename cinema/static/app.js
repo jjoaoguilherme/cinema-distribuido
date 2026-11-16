@@ -82,5 +82,15 @@ el('race').onclick = async () => {
   el('race').disabled = false; await refresh();
 };
 
+el('performance').onclick = async () => {
+  el('performance').disabled = true;
+  el('performance-result').textContent = 'Processando simulação sequencial e paralela… Isso pode levar alguns segundos.';
+  try {
+    const r = await request('/api/performance', {method:'POST'});
+    el('performance-result').textContent = `Sequencial: ${r.sequential_s.toFixed(3)} s · Paralelo: ${r.parallel_s.toFixed(3)} s\nProcessos: ${r.processes} · Ganho: ${r.speedup.toFixed(2)}×\nResultados equivalentes: ${r.equivalent ? 'sim' : 'não'}\nClientes por cenário: ${r.mean_admitted_clients.toFixed(1)} admitidos · ${r.mean_refused_clients.toFixed(1)} recusados\nRetrato: ${r.available_seats.length} assentos livres · ${r.simulations} cenários · Sementes ${r.seed_start}–${r.seed_end}`;
+  } catch (error) { el('performance-result').textContent = error.message; }
+  finally { el('performance').disabled = false; }
+};
+
 refresh();
 setInterval(refresh, 2000);
