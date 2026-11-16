@@ -1,95 +1,196 @@
 # Cinema distribuído
 
-Projeto acadêmico de Sistemas Distribuídos: uma sessão fixa, seis fileiras
-(A–F), oito assentos por fileira. Sem login, pagamento ou cancelamento.
+Projeto acadêmico de Sistemas Distribuídos. Uma sessão fixa com 48 assentos:
+seis fileiras (A–F), oito lugares em cada uma. Consulta, reserva por nome e
+comprovante simples. Sem login, pagamento, catálogo ou cancelamento.
 
-## Evolução planejada
+**Estado verificado:** Entrega 1 validada e preservada em `entrega-1`.
+Implementação da Entrega 2 concluída; validação com containers **pendente**,
+pois Docker, PostgreSQL e RabbitMQ não estavam disponíveis neste ambiente.
+Os testes locais passaram: **13 aprovados e 7 de integração ignorados**.
+A tag `entrega-2` deve ser criada após os testes reais descritos abaixo;
+não foi criada para sinalizar uma validação distribuída que ainda não ocorreu.
 
-Entrega 1: Flask em um processo com threads, SQLite, trava local e UNIQUE
-para evitar reservas duplicadas. Comprovante emitido na própria transação.
+## Executar
 
-Entrega 2: dois serviços de aplicação, PostgreSQL e RabbitMQ. A API grava
-reserva e outbox na mesma transação. Uma thread publica com confirmação.
-O consumidor separado salva comprovantes idempotentes antes do ack.
-
-```mermaid
-flowchart LR
-  Pagina[Página] --> API
-  API --> PostgreSQL
-  API --> RabbitMQ
-  RabbitMQ --> Consumidor
-  Consumidor --> PostgreSQL
-```
-
-Reservas têm consistência forte por restrição única no banco. Comprovantes
-têm consistência eventual. Entrega de mensagens pelo menos uma vez.
-Não há cluster, replicação nem failover de banco.
-
-## Estado da migração
-
-Este commit usa PostgreSQL. Defina `DATABASE_URL` antes de `python -m cinema`.
-Os testes PostgreSQL exigem `TEST_DATABASE_URL` apontando para banco descartável:
-eles apagam suas tabelas. Sem essa variável, são explicitamente ignorados.
-A reserva grava a outbox na mesma transação; a thread da API publica com
-confirmação. Defina também `RABBITMQ_URL`. Execute `python -m cinema.consumer`
-em outro processo para emitir os comprovantes. Fila durável, mensagens
-persistentes, ack depois do commit e UNIQUE em receipts.reservation_id permitem
-reentrega sem comprovantes duplicados. A entrega é pelo menos uma vez.
-
-## Executar a versão distribuída
-
-Requer Docker com Compose v2. Configuração local de demonstração já tem
-valores padrão; opcionalmente copie `.env.example` para `.env`.
+Instale Docker com Compose v2 e execute na raiz do repositório:
 
 ```sh
 docker compose up --build
-# http://localhost:5000
+```
+
+Abra [http://localhost:5000](http://localhost:5000). A página tem quatro áreas:
+sala, reservas/comprovantes, disputa real de assento e simulação de CPU.
+O teste de disputa ocupa um assento real. A análise de desempenho não reserva.
+Não há botão administrativo para derrubar serviços.
+
+`.env.example` contém apenas valores públicos de demonstração. Os mesmos
+padrões permitem iniciar sem arquivo `.env`; copie-o se quiser alterar porta,
+credenciais locais ou limite de processos. Não versione senhas reais.
+Esta configuração mínima requer senhas sem caracteres reservados de URL.
+Somente a porta da API é exposta, em loopback.
+
+```sh
 docker compose logs -f api consumer
 docker compose stop consumer
 docker compose start consumer
 docker compose down
 ```
 
-São quatro containers: API, consumidor, PostgreSQL e RabbitMQ. A API não
-depende da saúde do broker para atender reservas. Os volumes preservam banco
-e mensagens. `docker compose down -v` APAGA todos os dados desta apresentação.
-O consumidor depende da inicialização do esquema pela API.
+Banco e mensagens ficam em volumes persistentes. O hostname estável do
+RabbitMQ permite reencontrar o diretório de dados ao recriar seu container.
+**`docker compose down -v` apaga todos os dados do projeto.**
 
-Ambiente desta implementação: Docker não encontrado. A configuração foi
-preparada, mas sua execução ainda precisa ser validada em máquina com Docker.
+## Arquitetura e consistência
 
-## Executar a Entrega 1 (na tag)
+```mermaid
+flowchart LR
+  Pagina[Página HTML / JavaScript] --> API[API Flask + thread outbox]
+  API --> PostgreSQL[(PostgreSQL)]
+  API --> RabbitMQ[RabbitMQ / fila durável]
+  RabbitMQ --> Consumidor[Consumidor de comprovantes]
+  Consumidor --> PostgreSQL
+```
 
-Requer Python 3.12 ou superior. No Windows use `.venv\Scripts\python`;
-no Linux/macOS use `.venv/bin/python` no lugar de `python` após criar o venv.
+São apenas dois serviços de aplicação, cada um em seu container. PostgreSQL
+e RabbitMQ também têm containers próprios. A API serve a página, consulta
+assentos e grava reservas. O consumidor emite comprovantes. Separá-los permite
+confirmar reservas mesmo com o consumidor parado. A API não depende da saúde
+do RabbitMQ para atender reservas; o consumidor reconecta após falhas.
+
+**Reservas:** consistência forte para a exclusividade de cada assento. O
+PostgreSQL primário arbitra INSERTs concorrentes por `UNIQUE(seat)`. Como há
+uma única sessão, o assento basta para identificar essa exclusividade.
+Uma transação confirma; as demais recebem violação de unicidade traduzida
+em HTTP 409. Não há consulta prévia seguida de gravação desprotegida.
+Cada operação abre sua própria conexão/transação, em isolamento READ COMMITTED.
+A API usa um processo com threads para requisições simultâneas.
+
+**Comprovantes:** consistência eventual. A reserva fica confirmada com
+`receipt_id=null` até o consumidor persistir o comprovante. A página consulta
+o estado real a cada dois segundos, sem indicadores de emissão simulados.
+
+**Outbox e entrega pelo menos uma vez:** `cinema/db.py::reserve` grava a reserva
+e o evento na mesma transação. `cinema/publisher.py::publish_one` bloqueia um
+evento pendente, publica mensagem persistente na fila durável com
+`mandatory=True` e confirmação do broker, e só então marca a publicação.
+Se a publicação falhar, a transação reverte e o evento continua pendente.
+A thread tenta novamente, sem bloquear o fluxo de novas reservas.
+
+Se o processo cair entre a confirmação do broker e o commit da outbox, pode
+republicar. Se o consumidor cair entre salvar e enviar ack, pode receber de
+novo. `cinema/consumer.py::process` envia ack manual somente depois do commit.
+`cinema/db.py::save_receipt` usa `UNIQUE(reservation_id)` e
+`ON CONFLICT DO NOTHING`; o identificador do comprovante é determinístico.
+Essas duplicatas não produzem dois comprovantes. **Não há garantia de entrega
+exatamente uma vez.** [Referência oficial sobre confirms e ack](https://www.rabbitmq.com/docs/confirms).
+
+## Paralelismo e medições
+
+`cinema/simulation.py::simulate` simula grupos de 1 a 5 clientes procurando
+blocos contíguos na mesma fileira. Cada cenário recebe uma semente própria;
+as versões sequencial e paralela usam o mesmo retrato e as mesmas sementes.
+`calculate` distribui lotes com `ProcessPoolExecutor` e contexto `spawn`;
+`benchmark` compara todos os resultados, além de registrar checksum.
+
+O limite é o menor entre configuração, CPUs disponíveis e quatro processos.
+Uma trava permite somente uma comparação por vez na API. O retrato é lido uma
+vez antes de calcular; alterações posteriores na sala não mudam esse experimento.
+Não se mantém transação aberta durante o processamento e não há sleeps no cálculo.
+
+Medição local em 16/11/2026, Python 3.14.10, Windows 11, i7-13650HX,
+14 núcleos / 20 processadores lógicos, aproximadamente 16 GB de RAM:
+
+| Experimento | Sequencial médio | Paralelo médio (4 processos) | Ganho |
+|---|---:|---:|---:|
+| 20.000 cenários × 80 grupos; 3 repetições | 1,671 s | 0,766 s | 2,18× |
+| 100 cenários × 80 grupos; 3 repetições | 0,00886 s | 0,229 s | 0,039× |
+
+Todos os resultados foram equivalentes. A carga curta demonstra a sobrecarga
+de criação e comunicação dos processos. A carga maior amortiza esse custo.
+Não se promete o mesmo ganho em outra máquina ou sob limite de CPU do Docker.
+Na disputa SQLite medida em três rodadas, cada uma teve 1 aceite, 19 conflitos
+e 0 erros. O benchmark HTTP da versão PostgreSQL ainda precisa ser executado.
+[Metodologia, tabelas completas e arquivos brutos](docs/benchmark.md).
+
+## Testes e reprodução
+
+Para ferramentas locais, use Python 3.14:
 
 ```sh
 python -m venv .venv
+# PowerShell: .venv\Scripts\Activate.ps1
+# Linux/macOS: source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+python -m pytest -q -ra
+python -m scripts.benchmark --snapshot fixtures/sala-vazia.json --repeats 3 --output artifacts/local/simulacao.json
+```
+
+Sem infraestrutura, sete testes são explicitamente ignorados. Não interprete
+isso como aprovação de integração. Com o Compose em execução:
+
+```sh
+python -m scripts.concurrency --seat A1
+python -m scripts.benchmark_reservations
+python -m scripts.benchmark --url http://localhost:5000 --repeats 3 --output artifacts/local/simulacao-api.json
+python -m scripts.failure
+docker compose exec -T api python -m scripts.audit
+```
+
+Use assentos livres para as disputas. O benchmark de reservas ocupa três
+assentos; o script de falha ocupa outros dois. Os scripts que consultam HTTP
+devem ser executados no host com acesso à porta da API.
+[Roteiro de falha, reentrega real e configuração dos testes de integração](docs/falhas.md).
+Os scripts da aplicação também estão disponíveis dentro da imagem Docker.
+
+Para rodar os serviços sem containers, providencie PostgreSQL e RabbitMQ,
+defina `DATABASE_URL` e `RABBITMQ_URL`, e execute `python -m cinema` e
+`python -m cinema.consumer` em terminais separados. A API inicializa o esquema.
+
+## Acessar a Entrega 1
+
+Use uma cópia de trabalho limpa; comite suas alterações antes de trocar de versão:
+
+```sh
+git switch --detach entrega-1
 python -m pip install -r requirements-dev.txt
 python -m cinema
-# Abra http://localhost:5000
+# Em outro terminal, com o mesmo ambiente Python:
 python -m scripts.concurrency --seat A1
 python -m pytest -q
 ```
 
-Ative o venv antes dos comandos (`.venv\Scripts\Activate.ps1` no PowerShell,
-`source .venv/bin/activate` no Linux). A disputa exige assento livre e o ocupa.
-O banco `cinema.db` é criado automaticamente e preservado entre reinícios.
-Para apagar dados, pare a aplicação e remova explicitamente esse arquivo.
-`DATABASE_PATH` pode apontar para outro arquivo SQLite.
+Essa tag contém instruções próprias, SQLite persistido em `cinema.db`, uma
+trava local (`threading.Lock`), restrição única e comprovante síncrono.
+Para retornar, use `git switch master`. A branch final usa somente PostgreSQL.
 
-A aplicação usa um único processo com threads do Flask. `cinema/db.py`
-protege a gravação com `threading.Lock`; a coluna `seat UNIQUE` impede
-duplicação também no banco. Reserva e comprovante são gravados juntos.
-O servidor de desenvolvimento é suficiente apenas para esta demonstração.
+## Validação pendente e limites
 
-Validação local: Python 3.14.10 / Windows, teste HTTP com 20 threads em
-assento livre: 1 aceite, 19 conflitos, 0 erros. Os testes usam banco temporário,
-verificam persistência, comprovante e entradas inválidas.
+Falta executar build/healthcheck do Compose, fluxo final no navegador,
+concorrência/persistência PostgreSQL, RabbitMQ real, recuperação do container
+e reentrega após commit antes de ack. Não existem logs de falha distribuída
+executada neste ambiente. Os roteiros geram evidências quando executados.
+Após passar a suíte com infraestrutura, os benchmarks e o roteiro de falha,
+atualize os relatórios com os resultados reais e crie a tag:
 
-Esta versão será preservada na tag `entrega-1`. Use `git switch --detach entrega-1`
-para acessá-la. A evolução final substituirá SQLite por PostgreSQL.
+```sh
+git tag -a entrega-2 -m "Entrega 2 validada com PostgreSQL, RabbitMQ e recuperação"
+git push origin master --tags
+```
 
-O paralelismo será uma simulação de chegada de grupos com assentos contíguos,
-sem criar reservas. Serão comparadas as mesmas sementes em execução sequencial
-e com ProcessPoolExecutor, sem atrasos artificiais.
+Não há cluster, replicação, backup automatizado, failover ou alta disponibilidade.
+Falha do PostgreSQL impede reservas. Remover volumes ou perder o disco pode
+perder dados. O Flask de desenvolvimento e as credenciais de exemplo servem
+à demonstração local, não à exposição pública. Uma mensagem inválida fica
+pendente até correção; não há fila de descarte neste escopo mínimo.
+
+## Apresentação sugerida (5–8 minutos)
+
+1. Explique o diagrama e faça uma reserva mostrando o comprovante.
+2. Dispute um assento livre na área 03 e explique a restrição única / HTTP 409.
+3. Pare o consumidor no terminal, reserve e mostre o estado pendente.
+4. Inicie o consumidor e mostre recuperação, logs e auditoria sem duplicatas.
+5. Execute a área 04; mostre sementes, equivalência, tempos e o relatório.
+6. Mostre a tag `entrega-1`, a evolução dos commits e os limites reais.
+
+[Relatório de uso de IA](docs/uso-ia.md).

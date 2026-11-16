@@ -1,0 +1,8 @@
+{
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+  "physical_cores": 14,
+  "logical_cpus": 20,
+  "memory_bytes": 16849256448,
+  "os": "Microsoft Windows NT 10.0.26200.0",
+  "execution": "local, sem containers"
+}
