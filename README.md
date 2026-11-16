@@ -36,6 +36,28 @@ em outro processo para emitir os comprovantes. Fila durável, mensagens
 persistentes, ack depois do commit e UNIQUE em receipts.reservation_id permitem
 reentrega sem comprovantes duplicados. A entrega é pelo menos uma vez.
 
+## Executar a versão distribuída
+
+Requer Docker com Compose v2. Configuração local de demonstração já tem
+valores padrão; opcionalmente copie `.env.example` para `.env`.
+
+```sh
+docker compose up --build
+# http://localhost:5000
+docker compose logs -f api consumer
+docker compose stop consumer
+docker compose start consumer
+docker compose down
+```
+
+São quatro containers: API, consumidor, PostgreSQL e RabbitMQ. A API não
+depende da saúde do broker para atender reservas. Os volumes preservam banco
+e mensagens. `docker compose down -v` APAGA todos os dados desta apresentação.
+O consumidor depende da inicialização do esquema pela API.
+
+Ambiente desta implementação: Docker não encontrado. A configuração foi
+preparada, mas sua execução ainda precisa ser validada em máquina com Docker.
+
 ## Executar a Entrega 1 (na tag)
 
 Requer Python 3.12 ou superior. No Windows use `.venv\Scripts\python`;
