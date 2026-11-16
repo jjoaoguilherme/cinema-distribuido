@@ -40,7 +40,9 @@ def create_app():
     def reserve():
         try:
             name, seat = validate_reservation(request.get_json(silent=True))
-            return jsonify(db.reserve(name, seat)), 201
+            row = db.reserve(name, seat)
+            app.logger.info("reserva_confirmada reservation=%s seat=%s", row["id"], seat)
+            return jsonify(row), 201
         except ValueError as exc:
             return jsonify(error=str(exc)), 400
         except SeatConflict:

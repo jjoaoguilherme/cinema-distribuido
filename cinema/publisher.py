@@ -16,7 +16,7 @@ def publish_one(channel):
     # Falha após publish e antes do commit pode republicar. O consumidor deduplica.
     with db.connect() as conn:
         row = conn.execute("""SELECT id,payload FROM outbox WHERE published_at IS NULL
-            ORDER BY created_at FOR UPDATE SKIP LOCKED LIMIT 1""").fetchone()
+            ORDER BY created_at LIMIT 1 FOR UPDATE SKIP LOCKED""").fetchone()
         if row is None:
             return False
         channel.basic_publish(exchange="", routing_key=QUEUE, mandatory=True,
