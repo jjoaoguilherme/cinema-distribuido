@@ -33,8 +33,9 @@ de escrita é serializado pela trava local e pelo SQLite. Essa disputa mede
 correção e latência sob contenção, não ganho de CPU nem throughput sustentável.
 Não houve duplicação nos testes de persistência e disputa realizados.
 
-**PostgreSQL: pendente.** Não extrapolamos os números SQLite para a versão
-distribuída. Com sistema iniciado, `python -m scripts.benchmark_reservations`
+**PostgreSQL:** medições reais adicionais de 17/11 estão ao final deste relatório.
+Não extrapolamos os números SQLite para a versão distribuída. Com sistema
+iniciado, `python -m scripts.benchmark_reservations`
 faz a mesma carga sobre a API atual e grava dados e ambiente em
 `artifacts/local/concorrencia.json`. Precisa de três lugares livres e os ocupa.
 O cliente na página também faz 20 fetches reais, mas o navegador pode limitar
@@ -120,5 +121,79 @@ docker compose exec -T api python -m scripts.benchmark --url http://localhost:50
 
 Documente limites de CPU/memória do Docker e a localização de cliente/servidor
 ao coletar novas medições. O ganho observado localmente não é garantia para
-outro ambiente. Build, benchmark HTTP PostgreSQL e falha do consumidor ainda
-precisam de execução real: veja [roteiro e registros esperados](falhas.md).
+outro ambiente. Build, benchmark HTTP PostgreSQL e falha do consumidor foram
+executados em 17/11: veja [resultados e logs](falhas.md).
+
+## Validação distribuída — 17/11/2026
+
+Mesmo host i7-13650HX, agora com Docker Desktop 4.99.0, Engine 29.9.3,
+Compose 5.7.0 e containers Linux sobre WSL2 (kernel 6.18.58.1). O engine
+reportou 20 CPUs e 8.161.959.936 bytes de memória disponíveis. A API não tinha
+quota de CPU/memória específica de cgroup; o cálculo foi limitado a 4 processos.
+Versões executadas: Python 3.14.10, PostgreSQL 17.12, RabbitMQ 4.4.0.
+[Ambiente e identificadores das imagens](../artifacts/entrega-2/ambiente-docker.json).
+
+### Disputa HTTP com PostgreSQL
+
+Cliente Python no host Windows, API/PostgreSQL/consumidor/RabbitMQ em containers.
+Mesma metodologia de 20 threads com barreira, três assentos livres distintos,
+sem limpeza entre rodadas. HTTP via `127.0.0.1:5000`, para evitar a tentativa
+IPv6 observada com `localhost`. Tempo total inclui inicialização do executor.
+
+```sh
+python -m scripts.benchmark_reservations --url http://127.0.0.1:5000 --output artifacts/local/concorrencia-postgres.json
+```
+
+| Rodada / assento | Tentativas | Aceitas | Conflitos | Erros | Total (ms) | Resposta média (ms) | p95 (ms) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 / B1 | 20 | 1 | 19 | 0 | 123,03 | 67,98 | 87,59 |
+| 2 / B2 | 20 | 1 | 19 | 0 | 84,86 | 62,17 | 75,69 |
+| 3 / B3 | 20 | 1 | 19 | 0 | 85,71 | 65,16 | 77,50 |
+
+[Status e medições brutas](../artifacts/entrega-2/concorrencia-postgres-ipv4.json).
+Conexão ao banco por operação, travessia host/container, escalonamento e
+contenção na restrição única compõem o custo. Não isolamos a parcela de cada
+fator. Não se pode atribuir a diferença em relação ao SQLite somente ao banco,
+pois também mudaram topologia, serviços ativos e ambiente de execução.
+
+Uma primeira medição via `localhost` também teve 1 aceite/19 conflitos/0 erros
+por rodada, mas respostas médias de 2.106,91 / 2.107,03 / 2.126,67 ms.
+O diagnóstico repetiu três GETs de saúde: localhost levou 2.083–2.160 ms,
+enquanto IPv4 explícito levou 11,94–37,23 ms. `localhost` resolveu para IPv4
+e IPv6; a conexão direta a `::1` foi recusada após 2.023 ms. Como o Compose
+publica a porta somente em IPv4, os dados sustentam que a tentativa IPv6 explica
+o atraso adicional neste cliente Windows. Não é tempo de transação PostgreSQL.
+Preservamos [a medição inicial](../artifacts/entrega-2/concorrencia-postgres.json)
+e [o diagnóstico](../artifacts/entrega-2/rede-host.json), sem descartá-los.
+
+### Simulação dentro do container da API
+
+Retrato real consultado da API: 41 assentos livres (sete reservas existentes).
+O JSON registra todos os assentos utilizados como entrada. Foram 20.000 cenários
+× 80 grupos, sementes 42–20041, três repetições, quatro processos, mesma
+comparação completa e alternância de ordem descritas anteriormente.
+
+```sh
+docker compose exec -T api python -m scripts.benchmark --url http://localhost:5000 --count 20000 --groups 80 --repeats 3 --processes 4 --output /tmp/simulacao-container.json
+```
+
+| Repetição | Sequencial (s) | Paralelo (s) | Ganho | Equivalência |
+|---|---:|---:|---:|---|
+| 1 | 2,40088 | 1,13431 | 2,1166× | sim |
+| 2 | 2,09874 | 1,18083 | 1,7773× | sim |
+| 3 | 1,85574 | 0,90344 | 2,0541× | sim |
+| Média dos tempos | 2,11845 | 1,07286 | **1,9746×** | sim |
+
+[Resultados brutos](../artifacts/entrega-2/simulacao-container.json).
+Cada repetição somou 820.000 clientes admitidos e 3.981.301 recusados nos
+cenários independentes. A eficiência relativa aos quatro processos foi cerca
+de 49,4%. O custo de spawn, comunicação, agregação e competição pelos recursos
+da VM permanece incluído. Os números não são uma comparação direta entre
+Windows e Linux: o retrato agora tem 41 livres, antes tinha 48, além das
+diferenças de ambiente. Não houve outro benchmark de CPU concorrente.
+
+Na página, uma execução adicional de verificação do botão mediu 2,316 s contra
+1,134 s (2,04×), com o mesmo retrato de 41 lugares e resultados equivalentes.
+É uma repetição de demonstração, separada da tabela acima.
+[Registro do navegador](../artifacts/entrega-2/navegador.json) e
+[captura da página](../artifacts/entrega-2/pagina-desempenho.jpg).

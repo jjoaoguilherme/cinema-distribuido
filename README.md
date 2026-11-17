@@ -5,11 +5,12 @@ seis fileiras (A–F), oito lugares em cada uma. Consulta, reserva por nome e
 comprovante simples. Sem login, pagamento, catálogo ou cancelamento.
 
 **Estado verificado:** Entrega 1 validada e preservada em `entrega-1`.
-Implementação da Entrega 2 concluída; validação com containers **pendente**,
-pois Docker, PostgreSQL e RabbitMQ não estavam disponíveis neste ambiente.
-Os testes locais passaram: **13 aprovados e 7 de integração ignorados**.
-A tag `entrega-2` deve ser criada após os testes reais descritos abaixo;
-não foi criada para sinalizar uma validação distribuída que ainda não ocorreu.
+Entrega 2 validada com Docker em **17/11/2026**: **20 testes aprovados, nenhum
+ignorado**, fluxo real no navegador, recuperação do consumidor e do broker,
+reentrega depois do commit antes do ack e persistência dos volumes.
+A auditoria final encontrou **12 reservas e 12 comprovantes, sem pendências
+ou duplicatas**. As versões estão preservadas nas tags `entrega-1` e `entrega-2`.
+[Evidências da validação distribuída](artifacts/entrega-2/).
 
 ## Executar
 
@@ -105,12 +106,16 @@ Medição local em 16/11/2026, Python 3.14.10, Windows 11, i7-13650HX,
 |---|---:|---:|---:|
 | 20.000 cenários × 80 grupos; 3 repetições | 1,671 s | 0,766 s | 2,18× |
 | 100 cenários × 80 grupos; 3 repetições | 0,00886 s | 0,229 s | 0,039× |
+| Docker, retrato real com 41 livres, 20.000 × 80; 3 repetições | 2,118 s | 1,073 s | 1,97× |
 
 Todos os resultados foram equivalentes. A carga curta demonstra a sobrecarga
 de criação e comunicação dos processos. A carga maior amortiza esse custo.
 Não se promete o mesmo ganho em outra máquina ou sob limite de CPU do Docker.
 Na disputa SQLite medida em três rodadas, cada uma teve 1 aceite, 19 conflitos
-e 0 erros. O benchmark HTTP da versão PostgreSQL ainda precisa ser executado.
+e 0 erros. Na API com PostgreSQL, três rodadas via IPv4 também tiveram
+1 aceite, 19 conflitos e 0 erros cada, com resposta média de 62–68 ms.
+O cliente Python no Windows teve atraso adicional ao usar `localhost` por
+tentativa IPv6; para os scripts no host prefira `http://127.0.0.1:5000`.
 [Metodologia, tabelas completas e arquivos brutos](docs/benchmark.md).
 
 ## Testes e reprodução
@@ -130,10 +135,10 @@ Sem infraestrutura, sete testes são explicitamente ignorados. Não interprete
 isso como aprovação de integração. Com o Compose em execução:
 
 ```sh
-python -m scripts.concurrency --seat A1
-python -m scripts.benchmark_reservations
-python -m scripts.benchmark --url http://localhost:5000 --repeats 3 --output artifacts/local/simulacao-api.json
-python -m scripts.failure
+python -m scripts.concurrency --url http://127.0.0.1:5000 --seat A1
+python -m scripts.benchmark_reservations --url http://127.0.0.1:5000
+python -m scripts.benchmark --url http://127.0.0.1:5000 --repeats 3 --output artifacts/local/simulacao-api.json
+python -m scripts.failure --url http://127.0.0.1:5000
 docker compose exec -T api python -m scripts.audit
 ```
 
@@ -164,18 +169,24 @@ Essa tag contém instruções próprias, SQLite persistido em `cinema.db`, uma
 trava local (`threading.Lock`), restrição única e comprovante síncrono.
 Para retornar, use `git switch master`. A branch final usa somente PostgreSQL.
 
-## Validação pendente e limites
+## Validação final e limites
 
-Falta executar build/healthcheck do Compose, fluxo final no navegador,
-concorrência/persistência PostgreSQL, RabbitMQ real, recuperação do container
-e reentrega após commit antes de ack. Não existem logs de falha distribuída
-executada neste ambiente. Os roteiros geram evidências quando executados.
-Após passar a suíte com infraestrutura, os benchmarks e o roteiro de falha,
-atualize os relatórios com os resultados reais e crie a tag:
+O build e os healthchecks passaram. As quatro áreas da página foram verificadas
+no navegador. O consumidor foi parado pelo terminal: reservas continuaram
+confirmadas e os comprovantes foram emitidos após seu retorno. Também houve
+reserva com RabbitMQ parado e posterior publicação da outbox. O teste de
+reentrega real confirmou `novo=False redelivered=True` depois de crash antes do ack.
+
+Recriar PostgreSQL e RabbitMQ com os mesmos volumes preservou todas as reservas
+e uma mensagem persistente ainda na fila, consumida depois da recuperação.
+[Logs e resultados](docs/falhas.md) e [benchmarks finais](docs/benchmark.md)
+registram as execuções, inclusive uma tentativa de teste interrompida por
+interferência de outra reserva e sua repetição isolada aprovada.
+
+Para acessar a versão final validada:
 
 ```sh
-git tag -a entrega-2 -m "Entrega 2 validada com PostgreSQL, RabbitMQ e recuperação"
-git push origin master --tags
+git switch --detach entrega-2
 ```
 
 Não há cluster, replicação, backup automatizado, failover ou alta disponibilidade.

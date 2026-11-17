@@ -1,0 +1,356 @@
+{
+  "status": "passed",
+  "commands": [
+    {
+      "command": [
+        "docker",
+        "compose",
+        "stop",
+        "consumer"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": " Container fccpd2-consumer-1 Stopping \n Container fccpd2-consumer-1 Stopped \n"
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "exec",
+        "-T",
+        "api",
+        "python",
+        "-m",
+        "scripts.audit"
+      ],
+      "returncode": 0,
+      "stdout": "{\n  \"reservations\": 12,\n  \"receipts\": 11,\n  \"pending_receipts\": 1,\n  \"duplicate_seats\": 0,\n  \"duplicate_receipts\": 0,\n  \"pending_events\": 0\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "exec",
+        "-T",
+        "api",
+        "python",
+        "-c",
+        "import json; from cinema.messaging import connect_broker,QUEUE; c,ch=connect_broker(); print(json.dumps({'ready':ch.queue_declare(queue=QUEUE,durable=True).method.message_count})); c.close()"
+      ],
+      "returncode": 0,
+      "stdout": "{\"ready\": 1}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "up",
+        "-d",
+        "--no-deps",
+        "--force-recreate",
+        "--wait",
+        "postgres",
+        "rabbitmq"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": " Container fccpd2-rabbitmq-1 Recreate \n Container fccpd2-postgres-1 Recreate \n Container fccpd2-postgres-1 Recreated \n Container fccpd2-rabbitmq-1 Recreated \n Container fccpd2-rabbitmq-1 Starting \n Container fccpd2-postgres-1 Starting \n Container fccpd2-rabbitmq-1 Started \n Container fccpd2-postgres-1 Started \n Container fccpd2-postgres-1 Waiting \n Container fccpd2-rabbitmq-1 Waiting \n Container fccpd2-postgres-1 Healthy \n Container fccpd2-rabbitmq-1 Healthy \n"
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "exec",
+        "-T",
+        "api",
+        "python",
+        "-c",
+        "import json; from cinema.messaging import connect_broker,QUEUE; c,ch=connect_broker(); print(json.dumps({'ready':ch.queue_declare(queue=QUEUE,durable=True).method.message_count})); c.close()"
+      ],
+      "returncode": 0,
+      "stdout": "{\"ready\": 1}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "exec",
+        "-T",
+        "api",
+        "python",
+        "-m",
+        "scripts.audit"
+      ],
+      "returncode": 0,
+      "stdout": "{\n  \"reservations\": 12,\n  \"receipts\": 11,\n  \"pending_receipts\": 1,\n  \"duplicate_seats\": 0,\n  \"duplicate_receipts\": 0,\n  \"pending_events\": 0\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "up",
+        "-d",
+        "--wait"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": " Container fccpd2-rabbitmq-1 Running \n Container fccpd2-api-1 Running \n Container fccpd2-postgres-1 Running \n Container fccpd2-postgres-1 Waiting \n Container fccpd2-rabbitmq-1 Waiting \n Container fccpd2-postgres-1 Healthy \n Container fccpd2-rabbitmq-1 Healthy \n Container fccpd2-api-1 Waiting \n Container fccpd2-api-1 Healthy \n Container fccpd2-consumer-1 Starting \n Container fccpd2-consumer-1 Started \n Container fccpd2-consumer-1 Waiting \n Container fccpd2-postgres-1 Waiting \n Container fccpd2-rabbitmq-1 Waiting \n Container fccpd2-api-1 Waiting \n Container fccpd2-postgres-1 Healthy \n Container fccpd2-consumer-1 Healthy \n Container fccpd2-api-1 Healthy \n Container fccpd2-rabbitmq-1 Healthy \n"
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "exec",
+        "-T",
+        "api",
+        "python",
+        "-m",
+        "scripts.audit"
+      ],
+      "returncode": 0,
+      "stdout": "{\n  \"reservations\": 12,\n  \"receipts\": 12,\n  \"pending_receipts\": 0,\n  \"duplicate_seats\": 0,\n  \"duplicate_receipts\": 0,\n  \"pending_events\": 0\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "up",
+        "-d",
+        "--wait"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": " Container fccpd2-api-1 Running \n Container fccpd2-consumer-1 Running \n Container fccpd2-postgres-1 Running \n Container fccpd2-rabbitmq-1 Running \n Container fccpd2-rabbitmq-1 Waiting \n Container fccpd2-postgres-1 Waiting \n Container fccpd2-postgres-1 Healthy \n Container fccpd2-api-1 Waiting \n Container fccpd2-rabbitmq-1 Healthy \n Container fccpd2-api-1 Healthy \n Container fccpd2-api-1 Waiting \n Container fccpd2-consumer-1 Waiting \n Container fccpd2-postgres-1 Waiting \n Container fccpd2-rabbitmq-1 Waiting \n Container fccpd2-rabbitmq-1 Healthy \n Container fccpd2-api-1 Healthy \n Container fccpd2-postgres-1 Healthy \n Container fccpd2-consumer-1 Healthy \n"
+    }
+  ],
+  "before": [
+    {
+      "created_at": "Tue, 17 Nov 2026 11:00:37 GMT",
+      "id": "0471bc33-a6ad-41ea-a13d-124c14975f17",
+      "name": "Demonstração pelo navegador",
+      "receipt_created_at": "Tue, 17 Nov 2026 11:00:37 GMT",
+      "receipt_id": "36881c9c-c063-5227-9c1d-5032a2370246",
+      "seat": "A1"
+    },
+    {
+      "created_at": "Tue, 17 Nov 2026 11:01:00 GMT",
+      "id": "416bc0ee-0abb-420f-889f-da78d6bcea57",
+      "name": "Disputa 4",
+      "receipt_created_at": "Tue, 17 Nov 2026 11:01:01 GMT",
+      "receipt_id": "51f11017-d086-5d42-a367-e019080e836f",
+      "seat": "A2"
+    },
+    {
+      "created_at": "Tue, 17 Nov 2026 11:01:02 GMT",
+      "id": "dd0ce192-4764-4525-9f25-871a78013d42",
+      "name": "Disputa 0",
+      "receipt_created_at": "Tue, 17 Nov 2026 11:01:03 GMT",
+      "receipt_id": "a3fb11ae-e4c2-5f2b-97ec-9177d5fa9de8",
+      "seat": "A3"
+    },
+    {
+      "created_at": "Tue, 17 Nov 2026 11:01:04 GMT",
+      "id": "935a1170-be16-4b42-b83c-ff5ae233beb8",
+      "name": "Disputa 10",
+      "receipt_created_at": "Tue, 17 Nov 2026 11:01:05 GMT",
+      "receipt_id": "e1cbad25-3abc-5314-847a-639ea4822609",
+      "seat": "A4"
+    },
+    {
+      "created_at": "Tue, 17 Nov 2026 11:01:09 GMT",
+      "id": "4568858f-2ffc-475c-aa82-f0ea95420759",
+      "name": "Disputa 2",
+      "receipt_created_at": "Tue, 17 Nov 2026 11:01:11 GMT",
+      "receipt_id": "37ea4c88-3434-5d4a-bd4c-bc952063de9b",
+      "seat": "A5"
+    },
+    {
+      "created_at": "Tue, 17 Nov 2026 11:01:38 GMT",
+      "id": "727e7d08-0038-4048-9076-edb2954c3c1c",
+      "name": "Teste de falha 1",
+      "receipt_created_at": "Tue, 17 Nov 2026 11:01:43 GMT",
+      "receipt_id": "59a87c3d-f191-5261-baf9-017bf8df2e47",
+      "seat": "A6"
+    },
+    {
+      "created_at": "Tue, 17 Nov 2026 11:01:40 GMT",
+      "id": "c90a8df5-1ccf-4672-9d66-e9a93a7e3180",
+      "name": "Teste de falha 2",
+      "receipt_created_at": "Tue, 17 Nov 2026 11:01:43 GMT",
+      "receipt_id": "6bb7f4d7-cbd6-5406-a16c-bb954aec6dcd",
+      "seat": "A7"
+    },
+    {
+      "created_at": "Tue, 17 Nov 2026 11:03:26 GMT",
+      "id": "17460bc5-da9c-40f3-8f6c-9852cdbbe0d4",
+      "name": "Teste com broker parado",
+      "receipt_created_at": "Tue, 17 Nov 2026 11:05:33 GMT",
+      "receipt_id": "2e59ab0b-5329-5ab2-a109-327b45b07faa",
+      "seat": "A8"
+    },
+    {
+      "created_at": "Tue, 17 Nov 2026 11:06:50 GMT",
+      "id": "6320eee7-5177-4a84-9ae3-f0fecc3a1a03",
+      "name": "Disputa 3",
+      "receipt_created_at": "Tue, 17 Nov 2026 11:06:51 GMT",
+      "receipt_id": "cad10c09-e02a-516c-9191-d6c328df42ea",
+      "seat": "B1"
+    },
+    {
+      "created_at": "Tue, 17 Nov 2026 11:06:50 GMT",
+      "id": "1f39aa7a-5646-4df5-9a02-c761e2260fdc",
+      "name": "Disputa 2",
+      "receipt_created_at": "Tue, 17 Nov 2026 11:06:51 GMT",
+      "receipt_id": "46299981-3f8a-5595-ae90-82201de9b0c3",
+      "seat": "B2"
+    },
+    {
+      "created_at": "Tue, 17 Nov 2026 11:06:50 GMT",
+      "id": "df8d0bb0-b1ee-498d-867b-699555253364",
+      "name": "Disputa 19",
+      "receipt_created_at": "Tue, 17 Nov 2026 11:06:51 GMT",
+      "receipt_id": "128d20c8-91d2-527d-9dd5-5853d5d41e67",
+      "seat": "B3"
+    }
+  ],
+  "reservation": {
+    "created_at": "Tue, 17 Nov 2026 11:07:43 GMT",
+    "id": "2a513f2d-8d3c-429e-b5bf-5f2cdcedba60",
+    "name": "Persistência dos volumes",
+    "receipt_id": null,
+    "seat": "B4"
+  },
+  "before_recreate": {
+    "reservations": 12,
+    "receipts": 11,
+    "pending_receipts": 1,
+    "duplicate_seats": 0,
+    "duplicate_receipts": 0,
+    "pending_events": 0
+  },
+  "queue_before": {
+    "ready": 1
+  },
+  "queue_after": {
+    "ready": 1
+  },
+  "after_recreate": {
+    "reservations": 12,
+    "receipts": 11,
+    "pending_receipts": 1,
+    "duplicate_seats": 0,
+    "duplicate_receipts": 0,
+    "pending_events": 0
+  },
+  "after": [
+    {
+      "created_at": "Tue, 17 Nov 2026 11:00:37 GMT",
+      "id": "0471bc33-a6ad-41ea-a13d-124c14975f17",
+      "name": "Demonstração pelo navegador",
+      "receipt_created_at": "Tue, 17 Nov 2026 11:00:37 GMT",
+      "receipt_id": "36881c9c-c063-5227-9c1d-5032a2370246",
+      "seat": "A1"
+    },
+    {
+      "created_at": "Tue, 17 Nov 2026 11:01:00 GMT",
+      "id": "416bc0ee-0abb-420f-889f-da78d6bcea57",
+      "name": "Disputa 4",
+      "receipt_created_at": "Tue, 17 Nov 2026 11:01:01 GMT",
+      "receipt_id": "51f11017-d086-5d42-a367-e019080e836f",
+      "seat": "A2"
+    },
+    {
+      "created_at": "Tue, 17 Nov 2026 11:01:02 GMT",
+      "id": "dd0ce192-4764-4525-9f25-871a78013d42",
+      "name": "Disputa 0",
+      "receipt_created_at": "Tue, 17 Nov 2026 11:01:03 GMT",
+      "receipt_id": "a3fb11ae-e4c2-5f2b-97ec-9177d5fa9de8",
+      "seat": "A3"
+    },
+    {
+      "created_at": "Tue, 17 Nov 2026 11:01:04 GMT",
+      "id": "935a1170-be16-4b42-b83c-ff5ae233beb8",
+      "name": "Disputa 10",
+      "receipt_created_at": "Tue, 17 Nov 2026 11:01:05 GMT",
+      "receipt_id": "e1cbad25-3abc-5314-847a-639ea4822609",
+      "seat": "A4"
+    },
+    {
+      "created_at": "Tue, 17 Nov 2026 11:01:09 GMT",
+      "id": "4568858f-2ffc-475c-aa82-f0ea95420759",
+      "name": "Disputa 2",
+      "receipt_created_at": "Tue, 17 Nov 2026 11:01:11 GMT",
+      "receipt_id": "37ea4c88-3434-5d4a-bd4c-bc952063de9b",
+      "seat": "A5"
+    },
+    {
+      "created_at": "Tue, 17 Nov 2026 11:01:38 GMT",
+      "id": "727e7d08-0038-4048-9076-edb2954c3c1c",
+      "name": "Teste de falha 1",
+      "receipt_created_at": "Tue, 17 Nov 2026 11:01:43 GMT",
+      "receipt_id": "59a87c3d-f191-5261-baf9-017bf8df2e47",
+      "seat": "A6"
+    },
+    {
+      "created_at": "Tue, 17 Nov 2026 11:01:40 GMT",
+      "id": "c90a8df5-1ccf-4672-9d66-e9a93a7e3180",
+      "name": "Teste de falha 2",
+      "receipt_created_at": "Tue, 17 Nov 2026 11:01:43 GMT",
+      "receipt_id": "6bb7f4d7-cbd6-5406-a16c-bb954aec6dcd",
+      "seat": "A7"
+    },
+    {
+      "created_at": "Tue, 17 Nov 2026 11:03:26 GMT",
+      "id": "17460bc5-da9c-40f3-8f6c-9852cdbbe0d4",
+      "name": "Teste com broker parado",
+      "receipt_created_at": "Tue, 17 Nov 2026 11:05:33 GMT",
+      "receipt_id": "2e59ab0b-5329-5ab2-a109-327b45b07faa",
+      "seat": "A8"
+    },
+    {
+      "created_at": "Tue, 17 Nov 2026 11:06:50 GMT",
+      "id": "6320eee7-5177-4a84-9ae3-f0fecc3a1a03",
+      "name": "Disputa 3",
+      "receipt_created_at": "Tue, 17 Nov 2026 11:06:51 GMT",
+      "receipt_id": "cad10c09-e02a-516c-9191-d6c328df42ea",
+      "seat": "B1"
+    },
+    {
+      "created_at": "Tue, 17 Nov 2026 11:06:50 GMT",
+      "id": "1f39aa7a-5646-4df5-9a02-c761e2260fdc",
+      "name": "Disputa 2",
+      "receipt_created_at": "Tue, 17 Nov 2026 11:06:51 GMT",
+      "receipt_id": "46299981-3f8a-5595-ae90-82201de9b0c3",
+      "seat": "B2"
+    },
+    {
+      "created_at": "Tue, 17 Nov 2026 11:06:50 GMT",
+      "id": "df8d0bb0-b1ee-498d-867b-699555253364",
+      "name": "Disputa 19",
+      "receipt_created_at": "Tue, 17 Nov 2026 11:06:51 GMT",
+      "receipt_id": "128d20c8-91d2-527d-9dd5-5853d5d41e67",
+      "seat": "B3"
+    },
+    {
+      "created_at": "Tue, 17 Nov 2026 11:07:43 GMT",
+      "id": "2a513f2d-8d3c-429e-b5bf-5f2cdcedba60",
+      "name": "Persistência dos volumes",
+      "receipt_created_at": "Tue, 17 Nov 2026 11:07:55 GMT",
+      "receipt_id": "605c2eef-d1d2-50a8-a9c1-d04dd1896678",
+      "seat": "B4"
+    }
+  ],
+  "final_audit": {
+    "reservations": 12,
+    "receipts": 12,
+    "pending_receipts": 0,
+    "duplicate_seats": 0,
+    "duplicate_receipts": 0,
+    "pending_events": 0
+  }
+}

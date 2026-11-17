@@ -1,0 +1,11 @@
+2026-11-17 11:00:10,585 INFO pika.adapters.utils.connection_workflow Pika version 1.4.4 connecting to ('172.18.0.3', 5672)
+2026-11-17 11:00:10,585 INFO pika.adapters.utils.io_services_utils Socket connected: <socket.socket fd=6, family=2, type=1, proto=6, laddr=('172.18.0.4', 41100), raddr=('172.18.0.3', 5672)>
+2026-11-17 11:00:10,586 INFO pika.adapters.utils.connection_workflow Streaming transport linked up: (<pika.adapters.utils.io_services_utils._AsyncPlaintextTransport object at 0x71c2ae381d30>, _StreamingProtocolShim: <SelectConnection PROTOCOL transport=<pika.adapters.utils.io_services_utils._AsyncPlaintextTransport object at 0x71c2ae381d30> params=<URLParameters host=rabbitmq port=5672 virtual_host=cinema-test ssl=False>>).
+2026-11-17 11:00:10,589 INFO pika.adapters.utils.connection_workflow AMQPConnector - reporting success: <SelectConnection OPEN transport=<pika.adapters.utils.io_services_utils._AsyncPlaintextTransport object at 0x71c2ae381d30> params=<URLParameters host=rabbitmq port=5672 virtual_host=cinema-test ssl=False>>
+2026-11-17 11:00:10,589 INFO pika.adapters.utils.connection_workflow AMQPConnectionWorkflow - reporting success: <SelectConnection OPEN transport=<pika.adapters.utils.io_services_utils._AsyncPlaintextTransport object at 0x71c2ae381d30> params=<URLParameters host=rabbitmq port=5672 virtual_host=cinema-test ssl=False>>
+2026-11-17 11:00:10,589 INFO pika.adapters.blocking_connection Connection workflow succeeded: <SelectConnection OPEN transport=<pika.adapters.utils.io_services_utils._AsyncPlaintextTransport object at 0x71c2ae381d30> params=<URLParameters host=rabbitmq port=5672 virtual_host=cinema-test ssl=False>>
+2026-11-17 11:00:10,590 INFO pika.adapters.blocking_connection Created channel=1
+2026-11-17 11:00:10,591 INFO __main__ consumidor_pronto
+2026-11-17 11:00:10,592 INFO pika.adapters.blocking_connection Created new queue consumer generator <_QueueConsumerGeneratorInfo params=('cinema.receipts', False, False) consumer_tag='ctag1.db4031ad968441e681174577d81c8516'>
+2026-11-17 11:00:10,608 INFO __main__ comprovante_salvo reservation=acba0c7d-a348-4c57-bd24-63cd47452bc6 novo=True redelivered=False
+2026-11-17 11:00:10,608 WARNING __main__ falha_injetada_antes_ack reservation=acba0c7d-a348-4c57-bd24-63cd47452bc6

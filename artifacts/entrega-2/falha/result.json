@@ -1,0 +1,8 @@
+{
+  "started": "2026-11-17T11:01:05.353874+00:00",
+  "url": "http://localhost:5000",
+  "status": "failed",
+  "stop_output": "",
+  "error": "HTTP Error 409: CONFLICT",
+  "finished": "2026-11-17T11:01:11.054050+00:00"
+}

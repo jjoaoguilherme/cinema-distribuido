@@ -1,0 +1,52 @@
+{
+  "started": "2026-11-17T11:01:32.552281+00:00",
+  "url": "http://localhost:5000",
+  "status": "passed",
+  "stop_output": "",
+  "while_stopped": [
+    {
+      "created_at": "Tue, 17 Nov 2026 11:01:38 GMT",
+      "id": "727e7d08-0038-4048-9076-edb2954c3c1c",
+      "name": "Teste de falha 1",
+      "receipt_created_at": null,
+      "receipt_id": null,
+      "seat": "A6"
+    },
+    {
+      "created_at": "Tue, 17 Nov 2026 11:01:40 GMT",
+      "id": "c90a8df5-1ccf-4672-9d66-e9a93a7e3180",
+      "name": "Teste de falha 2",
+      "receipt_created_at": null,
+      "receipt_id": null,
+      "seat": "A7"
+    }
+  ],
+  "start_output": "",
+  "after_recovery": [
+    {
+      "created_at": "Tue, 17 Nov 2026 11:01:38 GMT",
+      "id": "727e7d08-0038-4048-9076-edb2954c3c1c",
+      "name": "Teste de falha 1",
+      "receipt_created_at": "Tue, 17 Nov 2026 11:01:43 GMT",
+      "receipt_id": "59a87c3d-f191-5261-baf9-017bf8df2e47",
+      "seat": "A6"
+    },
+    {
+      "created_at": "Tue, 17 Nov 2026 11:01:40 GMT",
+      "id": "c90a8df5-1ccf-4672-9d66-e9a93a7e3180",
+      "name": "Teste de falha 2",
+      "receipt_created_at": "Tue, 17 Nov 2026 11:01:43 GMT",
+      "receipt_id": "6bb7f4d7-cbd6-5406-a16c-bb954aec6dcd",
+      "seat": "A7"
+    }
+  ],
+  "audit": {
+    "reservations": 7,
+    "receipts": 7,
+    "pending_receipts": 0,
+    "duplicate_seats": 0,
+    "duplicate_receipts": 0,
+    "pending_events": 0
+  },
+  "finished": "2026-11-17T11:01:45.669556+00:00"
+}

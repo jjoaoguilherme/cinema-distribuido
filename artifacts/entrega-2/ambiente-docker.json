@@ -1,0 +1,56 @@
+{
+  "timestamp": "2026-11-17T11:08:42.226496+00:00",
+  "docker": {
+    "ServerVersion": "29.9.3",
+    "NCPU": 20,
+    "MemTotal": 8161959936,
+    "OperatingSystem": "Docker Desktop",
+    "KernelVersion": "6.18.58.1-microsoft-standard-WSL2",
+    "OSType": "linux",
+    "Architecture": "x86_64"
+  },
+  "compose": "Docker Compose version v5.7.0",
+  "python": "Python 3.14.10",
+  "postgres": "postgres (PostgreSQL) 17.12",
+  "rabbitmq": "4.4.0",
+  "container_cpu_max": "max 100000",
+  "container_memory_max": "max",
+  "images": [
+    {
+      "Id": "sha256:f1271ca441391b79747b8fc05c8eb07db0766d8fe2a0e8030535f06f96128ba2",
+      "RepoTags": [
+        "fccpd2-api:latest"
+      ],
+      "RepoDigests": [
+        "fccpd2-api@sha256:f1271ca441391b79747b8fc05c8eb07db0766d8fe2a0e8030535f06f96128ba2"
+      ]
+    },
+    {
+      "Id": "sha256:bb9155cee1441a346954d28bb1175c0f7defe64bbfe2181488d3e19bb5c57099",
+      "RepoTags": [
+        "fccpd2-consumer:latest"
+      ],
+      "RepoDigests": [
+        "fccpd2-consumer@sha256:bb9155cee1441a346954d28bb1175c0f7defe64bbfe2181488d3e19bb5c57099"
+      ]
+    },
+    {
+      "Id": "sha256:a77aa70e641402a21411b92b721c58d10f23b50ae5fdd2333efd22d166e1e5f7",
+      "RepoTags": [
+        "postgres:17-alpine"
+      ],
+      "RepoDigests": [
+        "postgres@sha256:a77aa70e641402a21411b92b721c58d10f23b50ae5fdd2333efd22d166e1e5f7"
+      ]
+    },
+    {
+      "Id": "sha256:7b77c3d3a996c7fcca1ca8bf53ce1557ff43c13b8ca2c132df6031781b209ef2",
+      "RepoTags": [
+        "rabbitmq:4-alpine"
+      ],
+      "RepoDigests": [
+        "rabbitmq@sha256:7b77c3d3a996c7fcca1ca8bf53ce1557ff43c13b8ca2c132df6031781b209ef2"
+      ]
+    }
+  ]
+}

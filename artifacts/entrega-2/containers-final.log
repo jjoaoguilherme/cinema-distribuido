@@ -1,0 +1,309 @@
+postgres-1  | 
+postgres-1  | PostgreSQL Database directory appears to contain a database; Skipping initialization
+api-1       | 2026-11-17 11:07:33,369 INFO werkzeug 127.0.0.1 - - [17/Nov/2026 11:07:33] "GET /health HTTP/1.1" 200 -
+consumer-1  |                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+api-1       | 2026-11-17 11:07:35,295 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:07:35] "GET /api/state HTTP/1.1" 200 -
+consumer-1  |                                      port=self._port,
+api-1       | 2026-11-17 11:07:37,300 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:07:37] "GET /api/state HTTP/1.1" 200 -
+consumer-1  |                                      ^^^^^^^^^^^^^^^^
+api-1       | 2026-11-17 11:07:38,717 INFO werkzeug 127.0.0.1 - - [17/Nov/2026 11:07:38] "GET /health HTTP/1.1" 200 -
+consumer-1  |     ...<2 lines>...
+postgres-1  | 
+consumer-1  |                                      proto=self._proto,
+consumer-1  |                                      ^^^^^^^^^^^^^^^^^^
+postgres-1  | 2026-11-17 11:07:46.420 UTC [1] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+rabbitmq-1  | 2026-11-17 11:07:50.293942+00:00 [info] <0.209.0> Running boot step rabbit_auth_mechanism_plain defined by app rabbit[0m
+consumer-1  |                                      flags=self._flags)
+consumer-1  |                                      ^^^^^^^^^^^^^^^^^^
+consumer-1  |   File "/usr/local/lib/python3.14/socket.py", line 989, in getaddrinfo
+consumer-1  |     for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+consumer-1  |                ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+consumer-1  | socket.gaierror: [Errno -5] No address associated with hostname
+consumer-1  | 2026-11-17 11:05:19,420 WARNING __main__ consumo_interrompido retry=2s erro=gaierror
+consumer-1  | 2026-11-17 11:05:25,392 ERROR pika.adapters.utils.selector_ioloop_adapter Address resolution failed: gaierror(-2, 'Name or service not known')
+consumer-1  | 2026-11-17 11:05:25,393 ERROR pika.adapters.utils.connection_workflow getaddrinfo failed: gaierror(-2, 'Name or service not known').
+consumer-1  | 2026-11-17 11:05:25,393 ERROR pika.adapters.utils.connection_workflow AMQP connection workflow failed: AMQPConnectionWorkflowFailed: 1 exceptions in all; last exception - gaierror(-2, 'Name or service not known'); first exception - None.
+postgres-1  | 2026-11-17 11:07:46.420 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+rabbitmq-1  | 2026-11-17 11:07:50.294016+00:00 [info] <0.209.0> Running boot step rabbit_exchange_type_direct defined by app rabbit[0m
+rabbitmq-1  | 2026-11-17 11:07:50.294073+00:00 [info] <0.209.0> Running boot step rabbit_exchange_type_fanout defined by app rabbit[0m
+rabbitmq-1  | 2026-11-17 11:07:50.294106+00:00 [info] <0.209.0> Running boot step rabbit_exchange_type_headers defined by app rabbit[0m
+postgres-1  | 2026-11-17 11:07:46.420 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+consumer-1  | 2026-11-17 11:05:25,393 ERROR pika.adapters.utils.connection_workflow AMQPConnectionWorkflow - reporting failure: AMQPConnectionWorkflowFailed: 1 exceptions in all; last exception - gaierror(-2, 'Name or service not known'); first exception - None
+api-1       | 2026-11-17 11:07:39,291 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:07:39] "GET /api/state HTTP/1.1" 200 -
+consumer-1  | 2026-11-17 11:05:25,393 ERROR pika.adapters.blocking_connection Connection workflow failed: AMQPConnectionWorkflowFailed: 1 exceptions in all; last exception - gaierror(-2, 'Name or service not known'); first exception - None
+api-1       | 2026-11-17 11:07:41,304 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:07:41] "GET /api/state HTTP/1.1" 200 -
+consumer-1  | 2026-11-17 11:05:25,393 ERROR pika.adapters.blocking_connection Error in _create_connection().
+rabbitmq-1  | 2026-11-17 11:07:50.294157+00:00 [info] <0.209.0> Running boot step rabbit_exchange_type_local_random defined by app rabbit[0m
+consumer-1  | Traceback (most recent call last):
+rabbitmq-1  | 2026-11-17 11:07:50.294202+00:00 [info] <0.209.0> Running boot step rabbit_exchange_type_modulus_hash defined by app rabbit[0m
+rabbitmq-1  | 2026-11-17 11:07:50.294262+00:00 [info] <0.209.0> Running boot step rabbit_exchange_type_topic defined by app rabbit[0m
+consumer-1  |   File "/usr/local/lib/python3.14/site-packages/pika/adapters/blocking_connection.py", line 478, in _create_connection
+postgres-1  | 2026-11-17 11:07:46.424 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+consumer-1  |     raise self._reap_last_connection_workflow_error(error)
+postgres-1  | 2026-11-17 11:07:46.430 UTC [29] LOG:  database system was shut down at 2026-11-17 11:07:45 UTC
+consumer-1  |   File "/usr/local/lib/python3.14/site-packages/pika/adapters/utils/selector_ioloop_adapter.py", line 570, in _resolve
+api-1       | 2026-11-17 11:07:42,080 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:07:42] "GET /api/state HTTP/1.1" 200 -
+api-1       | 2026-11-17 11:07:43,295 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:07:43] "GET /api/state HTTP/1.1" 200 -
+rabbitmq-1  | 2026-11-17 11:07:50.294295+00:00 [info] <0.209.0> Running boot step rabbit_priority_queue defined by app rabbit[0m
+rabbitmq-1  | 2026-11-17 11:07:50.294358+00:00 [info] <0.209.0> Priority queues enabled, real BQ is rabbit_variable_queue[0m
+rabbitmq-1  | 2026-11-17 11:07:50.294389+00:00 [info] <0.209.0> Running boot step kernel_ready defined by app rabbit[0m
+rabbitmq-1  | 2026-11-17 11:07:50.294402+00:00 [info] <0.209.0> Running boot step pg_local_amqp091_connection defined by app rabbit[0m
+api-1       | 2026-11-17 11:07:43,475 INFO cinema.app reserva_confirmada reservation=2a513f2d-8d3c-429e-b5bf-5f2cdcedba60 seat=B4
+rabbitmq-1  | 2026-11-17 11:07:50.305964+00:00 [info] <0.209.0> Running boot step pg_local_non_amqp_connection defined by app rabbit[0m
+postgres-1  | 2026-11-17 11:07:46.436 UTC [1] LOG:  database system is ready to accept connections
+rabbitmq-1  | 2026-11-17 11:07:50.306167+00:00 [info] <0.209.0> Running boot step pg_local_amqp091_channel defined by app rabbit[0m
+consumer-1  |     result: Any = socket.getaddrinfo(host=self._host,
+rabbitmq-1  | 2026-11-17 11:07:50.306283+00:00 [info] <0.209.0> Running boot step pg_local_amqp_connection defined by app rabbit[0m
+rabbitmq-1  | 2026-11-17 11:07:50.306362+00:00 [info] <0.209.0> Running boot step pg_local_amqp_session defined by app rabbit[0m
+rabbitmq-1  | 2026-11-17 11:07:50.306549+00:00 [info] <0.209.0> Running boot step rabbit_sysmon_minder defined by app rabbit[0m
+consumer-1  |                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+rabbitmq-1  | 2026-11-17 11:07:50.306733+00:00 [info] <0.209.0> Running boot step rabbit_epmd_monitor defined by app rabbit[0m
+api-1       | 2026-11-17 11:07:43,476 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:07:43] "[35m[1mPOST /api/reservations HTTP/1.1[0m" 201 -
+api-1       | 2026-11-17 11:07:43,531 INFO cinema.publisher outbox_publicada event=94dd3b9f-9806-44b7-bafa-9f92e7973d35
+api-1       | 2026-11-17 11:07:44,009 INFO werkzeug 127.0.0.1 - - [17/Nov/2026 11:07:44] "GET /health HTTP/1.1" 200 -
+consumer-1  |                                      port=self._port,
+consumer-1  |                                      ^^^^^^^^^^^^^^^^
+consumer-1  |     ...<2 lines>...
+rabbitmq-1  | 2026-11-17 11:07:50.307574+00:00 [info] <0.648.0> epmd monitor knows us, inter-node communication (distribution) port: 25672[0m
+consumer-1  |                                      proto=self._proto,
+consumer-1  |                                      ^^^^^^^^^^^^^^^^^^
+api-1       | 2026-11-17 11:07:45,296 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:07:45] "GET /api/state HTTP/1.1" 200 -
+api-1       | 2026-11-17 11:07:47,295 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:07:47] "GET /api/state HTTP/1.1" 200 -
+api-1       | 2026-11-17 11:07:49,288 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:07:49] "GET /api/state HTTP/1.1" 200 -
+api-1       | 2026-11-17 11:07:49,319 INFO werkzeug 127.0.0.1 - - [17/Nov/2026 11:07:49] "GET /health HTTP/1.1" 200 -
+api-1       | 2026-11-17 11:07:50,083 WARNING cinema.publisher publicacao_pendente retry=2s erro=OperationalError
+consumer-1  |                                      flags=self._flags)
+api-1       | 2026-11-17 11:07:51,292 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:07:51] "GET /api/state HTTP/1.1" 200 -
+api-1       | 2026-11-17 11:07:52,083 INFO pika.adapters.blocking_connection Closing connection (200): Normal shutdown
+rabbitmq-1  | 2026-11-17 11:07:50.307696+00:00 [info] <0.209.0> Running boot step guid_generator defined by app rabbit[0m
+api-1       | 2026-11-17 11:07:52,083 INFO pika.channel Closing channel (200): 'Normal shutdown' on <Channel number=1 OPEN conn=<SelectConnection OPEN transport=<pika.adapters.utils.io_services_utils._AsyncPlaintextTransport object at 0x7646670fe490> params=<URLParameters host=rabbitmq port=5672 virtual_host=/ ssl=False>>>
+api-1       | 2026-11-17 11:07:52,086 ERROR pika.adapters.utils.io_services_utils _AsyncBaseTransport._produce() failed, aborting connection: error=ConnectionResetError(104, 'Connection reset by peer'); sock=<socket.socket fd=7, family=2, type=1, proto=6, laddr=('172.18.0.4', 49908)>; Caller's stack:
+consumer-1  |                                      ^^^^^^^^^^^^^^^^^^
+api-1       | Traceback (most recent call last):
+api-1       |   File "/usr/local/lib/python3.14/site-packages/pika/adapters/utils/io_services_utils.py", line 1177, in _on_socket_writable
+rabbitmq-1  | 2026-11-17 11:07:50.311537+00:00 [info] <0.209.0> Running boot step rabbit_node_monitor defined by app rabbit[0m
+api-1       |     self._produce()
+rabbitmq-1  | 2026-11-17 11:07:50.311721+00:00 [info] <0.652.0> Starting rabbit_node_monitor[0m
+api-1       |     ~~~~~~~~~~~~~^^
+api-1       |   File "/usr/local/lib/python3.14/site-packages/pika/adapters/utils/io_services_utils.py", line 875, in _produce
+api-1       |     num_bytes_sent = self._sigint_safe_send(self._sock,
+api-1       |                                             self._tx_buffers[0])
+consumer-1  |   File "/usr/local/lib/python3.14/socket.py", line 989, in getaddrinfo
+api-1       |   File "/usr/local/lib/python3.14/site-packages/pika/adapters/utils/io_services_utils.py", line 84, in retry_sigint_wrap
+api-1       |     return func(*args, **kwargs)
+api-1       |   File "/usr/local/lib/python3.14/site-packages/pika/adapters/utils/io_services_utils.py", line 917, in _sigint_safe_send
+rabbitmq-1  | 2026-11-17 11:07:50.311817+00:00 [info] <0.209.0> Running boot step delegate_sup defined by app rabbit[0m
+api-1       |     return sock.send(data)
+rabbitmq-1  | 2026-11-17 11:07:50.312235+00:00 [info] <0.209.0> Running boot step rabbit_chaos defined by app rabbit[0m
+api-1       |            ~~~~~~~~~^^^^^^
+rabbitmq-1  | 2026-11-17 11:07:50.312345+00:00 [info] <0.209.0> Running boot step rabbit_fifo_dlx_sup defined by app rabbit[0m
+consumer-1  |     for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+api-1       | ConnectionResetError: [Errno 104] Connection reset by peer
+consumer-1  |                ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1       | Traceback (most recent call last):
+rabbitmq-1  | 2026-11-17 11:07:50.312406+00:00 [info] <0.209.0> Running boot step core_initialized defined by app rabbit[0m
+rabbitmq-1  | 2026-11-17 11:07:50.312423+00:00 [info] <0.209.0> Running boot step rabbit_channel_tracking_handler defined by app rabbit[0m
+rabbitmq-1  | 2026-11-17 11:07:50.312469+00:00 [info] <0.209.0> Running boot step rabbit_classic_queue_type defined by app rabbit[0m
+rabbitmq-1  | 2026-11-17 11:07:50.312541+00:00 [info] <0.209.0> Running boot step rabbit_classic_queue defined by app rabbit[0m
+rabbitmq-1  | 2026-11-17 11:07:50.312654+00:00 [info] <0.209.0> Running boot step rabbit_connection_tracking_handler defined by app rabbit[0m
+api-1       |   File "/usr/local/lib/python3.14/site-packages/pika/adapters/utils/io_services_utils.py", line 1177, in _on_socket_writable
+rabbitmq-1  | 2026-11-17 11:07:50.312709+00:00 [info] <0.209.0> Running boot step rabbit_definitions_hashing defined by app rabbit[0m
+api-1       |     self._produce()
+rabbitmq-1  | 2026-11-17 11:07:50.312740+00:00 [info] <0.209.0> Running boot step rabbit_exchange_parameters defined by app rabbit[0m
+api-1       |     ~~~~~~~~~~~~~^^
+rabbitmq-1  | 2026-11-17 11:07:50.315098+00:00 [info] <0.209.0> Running boot step rabbit_policies defined by app rabbit[0m
+consumer-1  | socket.gaierror: [Errno -2] Name or service not known
+api-1       |   File "/usr/local/lib/python3.14/site-packages/pika/adapters/utils/io_services_utils.py", line 875, in _produce
+api-1       |     num_bytes_sent = self._sigint_safe_send(self._sock,
+rabbitmq-1  | 2026-11-17 11:07:50.315408+00:00 [info] <0.209.0> Running boot step rabbit_quorum_queue_type defined by app rabbit[0m
+rabbitmq-1  | 2026-11-17 11:07:50.315485+00:00 [info] <0.209.0> Running boot step rabbit_stream_queue defined by app rabbit[0m
+rabbitmq-1  | 2026-11-17 11:07:50.315534+00:00 [info] <0.209.0> Running boot step rabbit_policy defined by app rabbit[0m
+api-1       |                                             self._tx_buffers[0])
+rabbitmq-1  | 2026-11-17 11:07:50.315607+00:00 [info] <0.209.0> Running boot step rabbit_quorum_event_subscriber defined by app rabbit[0m
+rabbitmq-1  | 2026-11-17 11:07:50.315671+00:00 [info] <0.209.0> Running boot step rabbit_quorum_queue defined by app rabbit[0m
+api-1       |   File "/usr/local/lib/python3.14/site-packages/pika/adapters/utils/io_services_utils.py", line 84, in retry_sigint_wrap
+consumer-1  | 2026-11-17 11:05:25,394 WARNING __main__ consumo_interrompido retry=2s erro=gaierror
+consumer-1  | 2026-11-17 11:05:31,398 ERROR pika.adapters.utils.selector_ioloop_adapter Address resolution failed: gaierror(-5, 'No address associated with hostname')
+consumer-1  | 2026-11-17 11:05:31,398 ERROR pika.adapters.utils.connection_workflow getaddrinfo failed: gaierror(-5, 'No address associated with hostname').
+consumer-1  | 2026-11-17 11:05:31,399 ERROR pika.adapters.utils.connection_workflow AMQP connection workflow failed: AMQPConnectionWorkflowFailed: 1 exceptions in all; last exception - gaierror(-5, 'No address associated with hostname'); first exception - None.
+consumer-1  | 2026-11-17 11:05:31,399 ERROR pika.adapters.utils.connection_workflow AMQPConnectionWorkflow - reporting failure: AMQPConnectionWorkflowFailed: 1 exceptions in all; last exception - gaierror(-5, 'No address associated with hostname'); first exception - None
+api-1       |     return func(*args, **kwargs)
+consumer-1  | 2026-11-17 11:05:31,399 ERROR pika.adapters.blocking_connection Connection workflow failed: AMQPConnectionWorkflowFailed: 1 exceptions in all; last exception - gaierror(-5, 'No address associated with hostname'); first exception - None
+consumer-1  | 2026-11-17 11:05:31,399 ERROR pika.adapters.blocking_connection Error in _create_connection().
+consumer-1  | Traceback (most recent call last):
+rabbitmq-1  | 2026-11-17 11:07:50.316204+00:00 [info] <0.209.0> Running boot step quorum_memory_alarm_handler defined by app rabbit[0m
+rabbitmq-1  | 2026-11-17 11:07:50.316233+00:00 [info] <0.209.0> Running boot step rabbit_stream_coordinator defined by app rabbit[0m
+api-1       |   File "/usr/local/lib/python3.14/site-packages/pika/adapters/utils/io_services_utils.py", line 917, in _sigint_safe_send
+rabbitmq-1  | 2026-11-17 11:07:50.316391+00:00 [info] <0.209.0> Running boot step rabbit_vhost_limit defined by app rabbit[0m
+api-1       |     return sock.send(data)
+rabbitmq-1  | 2026-11-17 11:07:50.316429+00:00 [info] <0.209.0> Running boot step rabbit_mgmt_db_handler defined by app rabbitmq_management_agent[0m
+rabbitmq-1  | 2026-11-17 11:07:50.316462+00:00 [info] <0.209.0> Management plugin: using rates mode 'basic'[0m
+consumer-1  |   File "/usr/local/lib/python3.14/site-packages/pika/adapters/blocking_connection.py", line 478, in _create_connection
+rabbitmq-1  | 2026-11-17 11:07:50.316718+00:00 [info] <0.209.0> Running boot step recovery defined by app rabbit[0m
+api-1       |            ~~~~~~~~~^^^^^^
+consumer-1  |     raise self._reap_last_connection_workflow_error(error)
+rabbitmq-1  | 2026-11-17 11:07:50.317070+00:00 [info] <0.680.0> Making sure data directory '/var/lib/rabbitmq/mnesia/rabbit@rabbitmq/msg_stores/vhosts/L6MJKO2OP0B3KJWL1JQOX7VC' for vhost 'cinema-test' exists[0m
+api-1       | ConnectionResetError: [Errno 104] Connection reset by peer
+rabbitmq-1  | 2026-11-17 11:07:50.337502+00:00 [info] <0.680.0> Starting message stores for vhost 'cinema-test'[0m
+rabbitmq-1  | 2026-11-17 11:07:50.340053+00:00 [info] <0.680.0> Started message store of type transient for vhost 'cinema-test'[0m
+api-1       | 2026-11-17 11:07:52,087 INFO pika.adapters.utils.io_services_utils _AsyncTransportBase._initate_abort(): Initiating abrupt asynchronous transport shutdown: state=1; error=ConnectionResetError(104, 'Connection reset by peer'); <socket.socket fd=7, family=2, type=1, proto=6, laddr=('172.18.0.4', 49908)>
+consumer-1  |   File "/usr/local/lib/python3.14/site-packages/pika/adapters/utils/selector_ioloop_adapter.py", line 570, in _resolve
+consumer-1  |     result: Any = socket.getaddrinfo(host=self._host,
+api-1       | 2026-11-17 11:07:52,087 INFO pika.adapters.utils.io_services_utils Deactivating transport: state=1; <socket.socket fd=7, family=2, type=1, proto=6, laddr=('172.18.0.4', 49908)>
+consumer-1  |                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+consumer-1  |                                      port=self._port,
+consumer-1  |                                      ^^^^^^^^^^^^^^^^
+rabbitmq-1  | 2026-11-17 11:07:50.368314+00:00 [info] <0.680.0> Started message store of type persistent for vhost 'cinema-test'[0m
+consumer-1  |     ...<2 lines>...
+rabbitmq-1  | 2026-11-17 11:07:50.372729+00:00 [info] <0.680.0> Recovering 1 queues of type rabbit_classic_queue took 46ms[0m
+consumer-1  |                                      proto=self._proto,
+consumer-1  |                                      ^^^^^^^^^^^^^^^^^^
+consumer-1  |                                      flags=self._flags)
+consumer-1  |                                      ^^^^^^^^^^^^^^^^^^
+rabbitmq-1  | 2026-11-17 11:07:50.372788+00:00 [info] <0.680.0> Recovering 0 queues of type rabbit_quorum_queue took 0ms[0m
+rabbitmq-1  | 2026-11-17 11:07:50.372874+00:00 [info] <0.680.0> Recovering 0 queues of type rabbit_stream_queue took 0ms[0m
+rabbitmq-1  | 2026-11-17 11:07:50.373167+00:00 [info] <0.709.0> Making sure data directory '/var/lib/rabbitmq/mnesia/rabbit@rabbitmq/msg_stores/vhosts/628WB79CIFDYO9LJI6DKMI09L' for vhost '/' exists[0m
+api-1       | 2026-11-17 11:07:52,087 ERROR pika.adapters.base_connection connection_lost: StreamLostError: ("Stream connection lost: ConnectionResetError(104, 'Connection reset by peer')",)
+api-1       | 2026-11-17 11:07:52,088 INFO pika.connection AMQP stack terminated, failed to connect, or aborted: opened=True, error-arg=StreamLostError: ("Stream connection lost: ConnectionResetError(104, 'Connection reset by peer')",); pending-error=None
+rabbitmq-1  | 2026-11-17 11:07:50.383444+00:00 [info] <0.709.0> Starting message stores for vhost '/'[0m
+rabbitmq-1  | 2026-11-17 11:07:50.386033+00:00 [info] <0.709.0> Started message store of type transient for vhost '/'[0m
+rabbitmq-1  | 2026-11-17 11:07:50.388221+00:00 [info] <0.709.0> Started message store of type persistent for vhost '/'[0m
+rabbitmq-1  | 2026-11-17 11:07:50.393460+00:00 [info] <0.709.0> Recovering 1 queues of type rabbit_classic_queue took 15ms[0m
+rabbitmq-1  | 2026-11-17 11:07:50.393547+00:00 [info] <0.709.0> Recovering 0 queues of type rabbit_quorum_queue took 0ms[0m
+consumer-1  |   File "/usr/local/lib/python3.14/socket.py", line 989, in getaddrinfo
+rabbitmq-1  | 2026-11-17 11:07:50.393602+00:00 [info] <0.709.0> Recovering 0 queues of type rabbit_stream_queue took 0ms[0m
+rabbitmq-1  | 2026-11-17 11:07:50.393692+00:00 [info] <0.209.0> Running boot step channel_interceptor_priorities_check defined by app rabbit[0m
+api-1       | 2026-11-17 11:07:52,088 INFO pika.connection Stack terminated due to StreamLostError: ("Stream connection lost: ConnectionResetError(104, 'Connection reset by peer')",)
+api-1       | 2026-11-17 11:07:52,088 INFO pika.adapters.utils.io_services_utils Closing transport socket and unlinking: state=2; <socket.socket fd=7, family=2, type=1, proto=6, laddr=('172.18.0.4', 49908)>
+rabbitmq-1  | 2026-11-17 11:07:50.394287+00:00 [info] <0.209.0> Running boot step rabbit_sole_conn defined by app rabbit[0m
+api-1       | 2026-11-17 11:07:52,088 ERROR pika.adapters.blocking_connection Unexpected connection close detected: StreamLostError: ("Stream connection lost: ConnectionResetError(104, 'Connection reset by peer')",)
+rabbitmq-1  | 2026-11-17 11:07:50.394496+00:00 [info] <0.209.0> Running boot step rabbit_observer_cli defined by app rabbit[0m
+api-1       | 2026-11-17 11:07:52,091 INFO pika.adapters.utils.connection_workflow Pika version 1.4.4 connecting to ('172.18.0.2', 5672)
+rabbitmq-1  | 2026-11-17 11:07:50.394622+00:00 [info] <0.209.0> Running boot step rabbit_core_metrics_gc defined by app rabbit[0m
+api-1       | 2026-11-17 11:07:52,091 INFO pika.adapters.utils.io_services_utils Socket connected: <socket.socket fd=7, family=2, type=1, proto=6, laddr=('172.18.0.4', 60876), raddr=('172.18.0.2', 5672)>
+rabbitmq-1  | 2026-11-17 11:07:50.394767+00:00 [info] <0.209.0> Running boot step background_gc defined by app rabbit[0m
+consumer-1  |     for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+api-1       | 2026-11-17 11:07:52,091 INFO pika.adapters.utils.connection_workflow Streaming transport linked up: (<pika.adapters.utils.io_services_utils._AsyncPlaintextTransport object at 0x7646670fefd0>, _StreamingProtocolShim: <SelectConnection PROTOCOL transport=<pika.adapters.utils.io_services_utils._AsyncPlaintextTransport object at 0x7646670fefd0> params=<URLParameters host=rabbitmq port=5672 virtual_host=/ ssl=False>>).
+consumer-1  |                ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+consumer-1  | socket.gaierror: [Errno -5] No address associated with hostname
+consumer-1  | 2026-11-17 11:05:31,400 WARNING __main__ consumo_interrompido retry=2s erro=gaierror
+consumer-1  | 2026-11-17 11:05:33,402 INFO pika.adapters.utils.connection_workflow Pika version 1.4.4 connecting to ('172.18.0.3', 5672)
+consumer-1  | 2026-11-17 11:05:33,403 INFO pika.adapters.utils.io_services_utils Socket connected: <socket.socket fd=6, family=2, type=1, proto=6, laddr=('172.18.0.5', 45752), raddr=('172.18.0.3', 5672)>
+rabbitmq-1  | 2026-11-17 11:07:50.394957+00:00 [info] <0.209.0> Running boot step prevent_startup_if_node_was_reset defined by app rabbit[0m
+rabbitmq-1  | 2026-11-17 11:07:50.394984+00:00 [info] <0.209.0> Running boot step empty_db_check defined by app rabbit[0m
+consumer-1  | 2026-11-17 11:05:33,403 INFO pika.adapters.utils.connection_workflow Streaming transport linked up: (<pika.adapters.utils.io_services_utils._AsyncPlaintextTransport object at 0x791c7f803250>, _StreamingProtocolShim: <SelectConnection PROTOCOL transport=<pika.adapters.utils.io_services_utils._AsyncPlaintextTransport object at 0x791c7f803250> params=<URLParameters host=rabbitmq port=5672 virtual_host=/ ssl=False>>).
+rabbitmq-1  | 2026-11-17 11:07:50.395088+00:00 [info] <0.209.0> Will not seed default virtual host and user: have definitions to load...[0m
+rabbitmq-1  | 2026-11-17 11:07:50.395107+00:00 [info] <0.209.0> Running boot step rabbit_observer_cli_classic_queues defined by app rabbit[0m
+rabbitmq-1  | 2026-11-17 11:07:50.395182+00:00 [info] <0.209.0> Running boot step rabbit_observer_cli_quorum_queues defined by app rabbit[0m
+rabbitmq-1  | 2026-11-17 11:07:50.395209+00:00 [info] <0.209.0> Running boot step routing_ready defined by app rabbit[0m
+api-1       | 2026-11-17 11:07:52,096 INFO pika.adapters.utils.connection_workflow AMQPConnector - reporting success: <SelectConnection OPEN transport=<pika.adapters.utils.io_services_utils._AsyncPlaintextTransport object at 0x7646670fefd0> params=<URLParameters host=rabbitmq port=5672 virtual_host=/ ssl=False>>
+rabbitmq-1  | 2026-11-17 11:07:50.395222+00:00 [info] <0.209.0> Running boot step pre_flight defined by app rabbit[0m
+api-1       | 2026-11-17 11:07:52,096 INFO pika.adapters.utils.connection_workflow AMQPConnectionWorkflow - reporting success: <SelectConnection OPEN transport=<pika.adapters.utils.io_services_utils._AsyncPlaintextTransport object at 0x7646670fefd0> params=<URLParameters host=rabbitmq port=5672 virtual_host=/ ssl=False>>
+rabbitmq-1  | 2026-11-17 11:07:50.395299+00:00 [info] <0.209.0> Running boot step direct_client defined by app rabbit[0m
+api-1       | 2026-11-17 11:07:52,096 INFO pika.adapters.blocking_connection Connection workflow succeeded: <SelectConnection OPEN transport=<pika.adapters.utils.io_services_utils._AsyncPlaintextTransport object at 0x7646670fefd0> params=<URLParameters host=rabbitmq port=5672 virtual_host=/ ssl=False>>
+rabbitmq-1  | 2026-11-17 11:07:50.395568+00:00 [info] <0.209.0> Running boot step cluster_tags defined by app rabbit[0m
+api-1       | 2026-11-17 11:07:52,096 INFO pika.adapters.blocking_connection Created channel=1
+rabbitmq-1  | 2026-11-17 11:07:50.400732+00:00 [info] <0.209.0> Running boot step notify_cluster defined by app rabbit[0m
+api-1       | 2026-11-17 11:07:52,100 INFO cinema.publisher publicador_conectado
+rabbitmq-1  | 2026-11-17 11:07:50.400817+00:00 [info] <0.209.0> Running boot step networking defined by app rabbit[0m
+api-1       | 2026-11-17 11:07:53,300 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:07:53] "GET /api/state HTTP/1.1" 200 -
+rabbitmq-1  | 2026-11-17 11:07:50.400888+00:00 [info] <0.209.0> Running boot step rabbit_quorum_queue_periodic_membership_reconciliation defined by app rabbit[0m
+consumer-1  | 2026-11-17 11:05:33,406 INFO pika.adapters.utils.connection_workflow AMQPConnector - reporting success: <SelectConnection OPEN transport=<pika.adapters.utils.io_services_utils._AsyncPlaintextTransport object at 0x791c7f803250> params=<URLParameters host=rabbitmq port=5672 virtual_host=/ ssl=False>>
+api-1       | 2026-11-17 11:07:54,616 INFO werkzeug 127.0.0.1 - - [17/Nov/2026 11:07:54] "GET /health HTTP/1.1" 200 -
+consumer-1  | 2026-11-17 11:05:33,407 INFO pika.adapters.utils.connection_workflow AMQPConnectionWorkflow - reporting success: <SelectConnection OPEN transport=<pika.adapters.utils.io_services_utils._AsyncPlaintextTransport object at 0x791c7f803250> params=<URLParameters host=rabbitmq port=5672 virtual_host=/ ssl=False>>
+api-1       | 2026-11-17 11:07:55,129 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:07:55] "GET /api/state HTTP/1.1" 200 -
+rabbitmq-1  | 2026-11-17 11:07:50.401106+00:00 [info] <0.209.0> Running boot step definition_import_worker_pool defined by app rabbit[0m
+api-1       | 2026-11-17 11:07:55,292 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:07:55] "GET /api/state HTTP/1.1" 200 -
+api-1       | 2026-11-17 11:07:55,466 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:07:55] "GET /api/state HTTP/1.1" 200 -
+consumer-1  | 2026-11-17 11:05:33,407 INFO pika.adapters.blocking_connection Connection workflow succeeded: <SelectConnection OPEN transport=<pika.adapters.utils.io_services_utils._AsyncPlaintextTransport object at 0x791c7f803250> params=<URLParameters host=rabbitmq port=5672 virtual_host=/ ssl=False>>
+consumer-1  | 2026-11-17 11:05:33,407 INFO pika.adapters.blocking_connection Created channel=1
+consumer-1  | 2026-11-17 11:05:33,409 INFO __main__ consumidor_pronto
+api-1       | 2026-11-17 11:07:57,293 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:07:57] "GET /api/state HTTP/1.1" 200 -
+consumer-1  | 2026-11-17 11:05:33,410 INFO pika.adapters.blocking_connection Created new queue consumer generator <_QueueConsumerGeneratorInfo params=('cinema.receipts', False, False) consumer_tag='ctag1.c324672960fd4f9090acd32da6baf405'>
+api-1       | 2026-11-17 11:07:59,299 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:07:59] "GET /api/state HTTP/1.1" 200 -
+consumer-1  | 2026-11-17 11:05:33,448 INFO __main__ comprovante_salvo reservation=17460bc5-da9c-40f3-8f6c-9852cdbbe0d4 novo=True redelivered=False
+rabbitmq-1  | 2026-11-17 11:07:50.401180+00:00 [info] <0.549.0> Starting worker pool 'definition_import_pool' with 20 processes in it[0m
+rabbitmq-1  | 2026-11-17 11:07:50.402022+00:00 [info] <0.209.0> Running boot step cluster_name defined by app rabbit[0m
+api-1       | 2026-11-17 11:07:59,936 INFO werkzeug 127.0.0.1 - - [17/Nov/2026 11:07:59] "GET /health HTTP/1.1" 200 -
+rabbitmq-1  | 2026-11-17 11:07:50.402081+00:00 [info] <0.209.0> Running boot step virtual_host_reconciliation defined by app rabbit[0m
+rabbitmq-1  | 2026-11-17 11:07:50.402204+00:00 [info] <0.209.0> Running boot step logger_exchange defined by app rabbit[0m
+consumer-1  | 2026-11-17 11:05:33,448 INFO __main__ ack_enviado reservation=17460bc5-da9c-40f3-8f6c-9852cdbbe0d4
+rabbitmq-1  | 2026-11-17 11:07:50.406154+00:00 [info] <0.209.0> Running boot step queue_type_registrations defined by app rabbit[0m
+consumer-1  | 2026-11-17 11:06:51,051 INFO __main__ comprovante_salvo reservation=6320eee7-5177-4a84-9ae3-f0fecc3a1a03 novo=True redelivered=False
+rabbitmq-1  | 2026-11-17 11:07:50.406302+00:00 [info] <0.762.0> Resetting node maintenance status[0m
+api-1       | 2026-11-17 11:08:01,303 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:08:01] "GET /api/state HTTP/1.1" 200 -
+rabbitmq-1  | 2026-11-17 11:07:50.466380+00:00 [info] <0.785.0> Prometheus metrics: HTTP (non-TLS) listener started on port 15692[0m
+consumer-1  | 2026-11-17 11:06:51,052 INFO __main__ ack_enviado reservation=6320eee7-5177-4a84-9ae3-f0fecc3a1a03
+api-1       | 2026-11-17 11:08:03,291 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:08:03] "GET /api/state HTTP/1.1" 200 -
+rabbitmq-1  | 2026-11-17 11:07:50.466590+00:00 [info] <0.762.0> Ready to start client connection listeners[0m
+api-1       | 2026-11-17 11:08:05,252 INFO werkzeug 127.0.0.1 - - [17/Nov/2026 11:08:05] "GET /health HTTP/1.1" 200 -
+rabbitmq-1  | 2026-11-17 11:07:50.468358+00:00 [info] <0.829.0> started TCP listener on [::]:5672[0m
+consumer-1  | 2026-11-17 11:06:51,062 INFO __main__ comprovante_salvo reservation=1f39aa7a-5646-4df5-9a02-c761e2260fdc novo=True redelivered=False
+rabbitmq-1  |  completed with 3 plugins.
+rabbitmq-1  | 2026-11-17 11:07:50.551623+00:00 [info] <0.762.0> Server startup complete; 3 plugins started.[0m
+rabbitmq-1  | 2026-11-17 11:07:50.551623+00:00 [info] <0.762.0>  * rabbitmq_prometheus[0m
+consumer-1  | 2026-11-17 11:06:51,063 INFO __main__ ack_enviado reservation=1f39aa7a-5646-4df5-9a02-c761e2260fdc
+rabbitmq-1  | 2026-11-17 11:07:50.551623+00:00 [info] <0.762.0>  * rabbitmq_management_agent[0m
+consumer-1  | 2026-11-17 11:06:51,075 INFO __main__ comprovante_salvo reservation=df8d0bb0-b1ee-498d-867b-699555253364 novo=True redelivered=False
+rabbitmq-1  | 2026-11-17 11:07:50.551623+00:00 [info] <0.762.0>  * rabbitmq_web_dispatch[0m
+consumer-1  | 2026-11-17 11:06:51,075 INFO __main__ ack_enviado reservation=df8d0bb0-b1ee-498d-867b-699555253364
+rabbitmq-1  | 2026-11-17 11:07:50.607380+00:00 [info] <0.10.0> Time to start RabbitMQ: 4082 ms[0m
+api-1       | 2026-11-17 11:08:05,296 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:08:05] "GET /api/state HTTP/1.1" 200 -
+api-1       | 2026-11-17 11:08:07,293 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:08:07] "GET /api/state HTTP/1.1" 200 -
+api-1       | 2026-11-17 11:08:09,288 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:08:09] "GET /api/state HTTP/1.1" 200 -
+consumer-1  | 2026-11-17 11:07:43,144 INFO pika.adapters.blocking_connection Closing connection (200): Normal shutdown
+api-1       | 2026-11-17 11:08:10,564 INFO werkzeug 127.0.0.1 - - [17/Nov/2026 11:08:10] "GET /health HTTP/1.1" 200 -
+consumer-1  | 2026-11-17 11:07:43,146 INFO pika.channel Closing channel (200): 'Normal shutdown' on <Channel number=1 OPEN conn=<SelectConnection OPEN transport=<pika.adapters.utils.io_services_utils._AsyncPlaintextTransport object at 0x791c7f803250> params=<URLParameters host=rabbitmq port=5672 virtual_host=/ ssl=False>>>
+api-1       | 2026-11-17 11:08:11,311 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:08:11] "GET /api/state HTTP/1.1" 200 -
+consumer-1  | 2026-11-17 11:07:43,147 INFO pika.channel Received <Channel.CloseOk> on <Channel number=1 CLOSING conn=<SelectConnection OPEN transport=<pika.adapters.utils.io_services_utils._AsyncPlaintextTransport object at 0x791c7f803250> params=<URLParameters host=rabbitmq port=5672 virtual_host=/ ssl=False>>>
+consumer-1  | 2026-11-17 11:07:43,147 INFO pika.connection Closing connection (200): 'Normal shutdown'
+rabbitmq-1  | 2026-11-17 11:07:52.092390+00:00 [info] <0.836.0> accepting AMQP connection 172.18.0.4:60876 -> 172.18.0.2:5672[0m
+consumer-1  | 2026-11-17 11:07:43,148 INFO pika.adapters.utils.io_services_utils Aborting transport connection: state=1; <socket.socket fd=6, family=2, type=1, proto=6, laddr=('172.18.0.5', 45752), raddr=('172.18.0.3', 5672)>
+rabbitmq-1  | 2026-11-17 11:07:52.095195+00:00 [info] <0.836.0> User 'cinema' authenticated successfully[0m
+rabbitmq-1  | 2026-11-17 11:07:52.096288+00:00 [info] <0.836.0> connection 172.18.0.4:60876 -> 172.18.0.2:5672: user 'cinema' authenticated and granted access to vhost '/'[0m
+rabbitmq-1  | 2026-11-17 11:07:53.120502+00:00 [info] <0.850.0> accepting AMQP connection 172.18.0.4:60882 -> 172.18.0.2:5672[0m
+api-1       | 2026-11-17 11:08:13,298 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:08:13] "GET /api/state HTTP/1.1" 200 -
+rabbitmq-1  | 2026-11-17 11:07:53.122383+00:00 [info] <0.850.0> User 'cinema' authenticated successfully[0m
+api-1       | 2026-11-17 11:08:15,310 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:08:15] "GET /api/state HTTP/1.1" 200 -
+rabbitmq-1  | 2026-11-17 11:07:53.123211+00:00 [info] <0.850.0> connection 172.18.0.4:60882 -> 172.18.0.2:5672: user 'cinema' authenticated and granted access to vhost '/'[0m
+api-1       | 2026-11-17 11:08:15,881 INFO werkzeug 127.0.0.1 - - [17/Nov/2026 11:08:15] "GET /health HTTP/1.1" 200 -
+rabbitmq-1  | 2026-11-17 11:07:53.125876+00:00 [info] <0.850.0> closing AMQP connection (172.18.0.4:60882 -> 172.18.0.2:5672, vhost: '/', user: 'cinema', duration: '5ms')[0m
+consumer-1  | 2026-11-17 11:07:43,148 INFO pika.adapters.utils.io_services_utils _AsyncTransportBase._initate_abort(): Initiating abrupt asynchronous transport shutdown: state=1; error=None; <socket.socket fd=6, family=2, type=1, proto=6, laddr=('172.18.0.5', 45752), raddr=('172.18.0.3', 5672)>
+rabbitmq-1  | 2026-11-17 11:07:55.164457+00:00 [info] <0.868.0> accepting AMQP connection 172.18.0.5:47978 -> 172.18.0.2:5672[0m
+rabbitmq-1  | 2026-11-17 11:07:55.167473+00:00 [info] <0.868.0> User 'cinema' authenticated successfully[0m
+rabbitmq-1  | 2026-11-17 11:07:55.168792+00:00 [info] <0.868.0> connection 172.18.0.5:47978 -> 172.18.0.2:5672: user 'cinema' authenticated and granted access to vhost '/'[0m
+api-1       | 2026-11-17 11:08:17,312 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:08:17] "GET /api/state HTTP/1.1" 200 -
+consumer-1  | 2026-11-17 11:07:43,148 INFO pika.adapters.utils.io_services_utils Deactivating transport: state=1; <socket.socket fd=6, family=2, type=1, proto=6, laddr=('172.18.0.5', 45752), raddr=('172.18.0.3', 5672)>
+api-1       | 2026-11-17 11:08:19,295 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:08:19] "GET /api/state HTTP/1.1" 200 -
+api-1       | 2026-11-17 11:08:21,131 INFO werkzeug 127.0.0.1 - - [17/Nov/2026 11:08:21] "GET /health HTTP/1.1" 200 -
+api-1       | 2026-11-17 11:08:21,285 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:08:21] "GET /api/state HTTP/1.1" 200 -
+api-1       | 2026-11-17 11:08:23,283 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:08:23] "GET /api/state HTTP/1.1" 200 -
+api-1       | 2026-11-17 11:08:25,301 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:08:25] "GET /api/state HTTP/1.1" 200 -
+api-1       | 2026-11-17 11:08:26,372 INFO werkzeug 127.0.0.1 - - [17/Nov/2026 11:08:26] "GET /health HTTP/1.1" 200 -
+api-1       | 2026-11-17 11:08:27,294 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:08:27] "GET /api/state HTTP/1.1" 200 -
+api-1       | 2026-11-17 11:08:29,286 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:08:29] "GET /api/state HTTP/1.1" 200 -
+api-1       | 2026-11-17 11:08:31,298 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:08:31] "GET /api/state HTTP/1.1" 200 -
+api-1       | 2026-11-17 11:08:31,777 INFO werkzeug 127.0.0.1 - - [17/Nov/2026 11:08:31] "GET /health HTTP/1.1" 200 -
+api-1       | 2026-11-17 11:08:33,296 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:08:33] "GET /api/state HTTP/1.1" 200 -
+consumer-1  | 2026-11-17 11:07:43,149 INFO pika.connection AMQP stack terminated, failed to connect, or aborted: opened=True, error-arg=None; pending-error=ConnectionClosedByClient: (200) 'Normal shutdown'
+consumer-1  | 2026-11-17 11:07:43,149 INFO pika.connection Stack terminated due to ConnectionClosedByClient: (200) 'Normal shutdown'
+api-1       | 2026-11-17 11:08:35,291 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:08:35] "GET /api/state HTTP/1.1" 200 -
+consumer-1  | 2026-11-17 11:07:43,149 INFO pika.adapters.utils.io_services_utils Closing transport socket and unlinking: state=3; <socket.socket fd=6, family=2, type=1, proto=6, laddr=('172.18.0.5', 45752), raddr=('172.18.0.3', 5672)>
+api-1       | 2026-11-17 11:08:37,138 INFO werkzeug 127.0.0.1 - - [17/Nov/2026 11:08:37] "GET /health HTTP/1.1" 200 -
+consumer-1  | 2026-11-17 11:07:43,149 INFO pika.adapters.blocking_connection User-initiated close: result=BlockingConnection__OnClosedArgs(connection=<SelectConnection CLOSED transport=None params=<URLParameters host=rabbitmq port=5672 virtual_host=/ ssl=False>>, error=ConnectionClosedByClient: (200) 'Normal shutdown')
+consumer-1  | 2026-11-17 11:07:55,162 INFO pika.adapters.utils.connection_workflow Pika version 1.4.4 connecting to ('172.18.0.2', 5672)
+consumer-1  | 2026-11-17 11:07:55,163 INFO pika.adapters.utils.io_services_utils Socket connected: <socket.socket fd=6, family=2, type=1, proto=6, laddr=('172.18.0.5', 47978), raddr=('172.18.0.2', 5672)>
+api-1       | 2026-11-17 11:08:37,289 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:08:37] "GET /api/state HTTP/1.1" 200 -
+consumer-1  | 2026-11-17 11:07:55,163 INFO pika.adapters.utils.connection_workflow Streaming transport linked up: (<pika.adapters.utils.io_services_utils._AsyncPlaintextTransport object at 0x7ed26917dd30>, _StreamingProtocolShim: <SelectConnection PROTOCOL transport=<pika.adapters.utils.io_services_utils._AsyncPlaintextTransport object at 0x7ed26917dd30> params=<URLParameters host=rabbitmq port=5672 virtual_host=/ ssl=False>>).
+api-1       | 2026-11-17 11:08:39,306 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:08:39] "GET /api/state HTTP/1.1" 200 -
+api-1       | 2026-11-17 11:08:41,293 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:08:41] "GET /api/state HTTP/1.1" 200 -
+consumer-1  | 2026-11-17 11:07:55,168 INFO pika.adapters.utils.connection_workflow AMQPConnector - reporting success: <SelectConnection OPEN transport=<pika.adapters.utils.io_services_utils._AsyncPlaintextTransport object at 0x7ed26917dd30> params=<URLParameters host=rabbitmq port=5672 virtual_host=/ ssl=False>>
+api-1       | 2026-11-17 11:08:42,400 INFO werkzeug 127.0.0.1 - - [17/Nov/2026 11:08:42] "GET /health HTTP/1.1" 200 -
+consumer-1  | 2026-11-17 11:07:55,169 INFO pika.adapters.utils.connection_workflow AMQPConnectionWorkflow - reporting success: <SelectConnection OPEN transport=<pika.adapters.utils.io_services_utils._AsyncPlaintextTransport object at 0x7ed26917dd30> params=<URLParameters host=rabbitmq port=5672 virtual_host=/ ssl=False>>
+consumer-1  | 2026-11-17 11:07:55,169 INFO pika.adapters.blocking_connection Connection workflow succeeded: <SelectConnection OPEN transport=<pika.adapters.utils.io_services_utils._AsyncPlaintextTransport object at 0x7ed26917dd30> params=<URLParameters host=rabbitmq port=5672 virtual_host=/ ssl=False>>
+consumer-1  | 2026-11-17 11:07:55,169 INFO pika.adapters.blocking_connection Created channel=1
+api-1       | 2026-11-17 11:08:43,302 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:08:43] "GET /api/state HTTP/1.1" 200 -
+consumer-1  | 2026-11-17 11:07:55,172 INFO __main__ consumidor_pronto
+consumer-1  | 2026-11-17 11:07:55,173 INFO pika.adapters.blocking_connection Created new queue consumer generator <_QueueConsumerGeneratorInfo params=('cinema.receipts', False, False) consumer_tag='ctag1.eea9656d91f144768fc8a95a8cf8e059'>
+consumer-1  | 2026-11-17 11:07:55,195 INFO __main__ comprovante_salvo reservation=2a513f2d-8d3c-429e-b5bf-5f2cdcedba60 novo=True redelivered=False
+consumer-1  | 2026-11-17 11:07:55,195 INFO __main__ ack_enviado reservation=2a513f2d-8d3c-429e-b5bf-5f2cdcedba60

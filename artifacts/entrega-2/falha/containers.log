@@ -1,0 +1,101 @@
+consumer-1  | 2026-11-17 11:01:08,310 INFO pika.adapters.blocking_connection Closing connection (200): Normal shutdown
+consumer-1  | 2026-11-17 11:01:08,311 INFO pika.channel Closing channel (200): 'Normal shutdown' on <Channel number=1 OPEN conn=<SelectConnection OPEN transport=<pika.adapters.utils.io_services_utils._AsyncPlaintextTransport object at 0x78f26fb7dd30> params=<URLParameters host=rabbitmq port=5672 virtual_host=/ ssl=False>>>
+consumer-1  | 2026-11-17 11:01:08,312 INFO pika.channel Received <Channel.CloseOk> on <Channel number=1 CLOSING conn=<SelectConnection OPEN transport=<pika.adapters.utils.io_services_utils._AsyncPlaintextTransport object at 0x78f26fb7dd30> params=<URLParameters host=rabbitmq port=5672 virtual_host=/ ssl=False>>>
+consumer-1  | 2026-11-17 11:01:08,312 INFO pika.connection Closing connection (200): 'Normal shutdown'
+api-1       | 2026-11-17 11:01:07,288 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:01:07] "GET /api/state HTTP/1.1" 200 -
+api-1       | 2026-11-17 11:01:07,448 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:01:07] "GET /api/state HTTP/1.1" 200 -
+api-1       | 2026-11-17 11:01:09,301 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:01:09] "GET /api/state HTTP/1.1" 200 -
+api-1       | 2026-11-17 11:01:09,956 INFO cinema.app reserva_confirmada reservation=4568858f-2ffc-475c-aa82-f0ea95420759 seat=A5
+consumer-1  | 2026-11-17 11:01:08,312 INFO pika.adapters.utils.io_services_utils Aborting transport connection: state=1; <socket.socket fd=6, family=2, type=1, proto=6, laddr=('172.18.0.5', 37596), raddr=('172.18.0.3', 5672)>
+consumer-1  | 2026-11-17 11:01:08,312 INFO pika.adapters.utils.io_services_utils _AsyncTransportBase._initate_abort(): Initiating abrupt asynchronous transport shutdown: state=1; error=None; <socket.socket fd=6, family=2, type=1, proto=6, laddr=('172.18.0.5', 37596), raddr=('172.18.0.3', 5672)>
+consumer-1  | 2026-11-17 11:01:08,312 INFO pika.adapters.utils.io_services_utils Deactivating transport: state=1; <socket.socket fd=6, family=2, type=1, proto=6, laddr=('172.18.0.5', 37596), raddr=('172.18.0.3', 5672)>
+consumer-1  | 2026-11-17 11:01:08,312 INFO pika.connection AMQP stack terminated, failed to connect, or aborted: opened=True, error-arg=None; pending-error=ConnectionClosedByClient: (200) 'Normal shutdown'
+consumer-1  | 2026-11-17 11:01:08,313 INFO pika.connection Stack terminated due to ConnectionClosedByClient: (200) 'Normal shutdown'
+consumer-1  | 2026-11-17 11:01:08,313 INFO pika.adapters.utils.io_services_utils Closing transport socket and unlinking: state=3; <socket.socket fd=6, family=2, type=1, proto=6, laddr=('172.18.0.5', 37596), raddr=('172.18.0.3', 5672)>
+consumer-1  | 2026-11-17 11:01:08,313 INFO pika.adapters.blocking_connection User-initiated close: result=BlockingConnection__OnClosedArgs(connection=<SelectConnection CLOSED transport=None params=<URLParameters host=rabbitmq port=5672 virtual_host=/ ssl=False>>, error=ConnectionClosedByClient: (200) 'Normal shutdown')
+api-1       | 2026-11-17 11:01:09,957 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:01:09] "[35m[1mPOST /api/reservations HTTP/1.1[0m" 201 -
+api-1       | 2026-11-17 11:01:09,960 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:01:09] "[31m[1mPOST /api/reservations HTTP/1.1[0m" 409 -
+api-1       | 2026-11-17 11:01:09,961 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:01:09] "[31m[1mPOST /api/reservations HTTP/1.1[0m" 409 -
+api-1       | 2026-11-17 11:01:09,962 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:01:09] "[31m[1mPOST /api/reservations HTTP/1.1[0m" 409 -
+api-1       | 2026-11-17 11:01:09,964 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:01:09] "[31m[1mPOST /api/reservations HTTP/1.1[0m" 409 -
+api-1       | 2026-11-17 11:01:09,966 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:01:09] "[31m[1mPOST /api/reservations HTTP/1.1[0m" 409 -
+api-1       | 2026-11-17 11:01:09,984 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:01:09] "[31m[1mPOST /api/reservations HTTP/1.1[0m" 409 -
+api-1       | 2026-11-17 11:01:09,985 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:01:09] "[31m[1mPOST /api/reservations HTTP/1.1[0m" 409 -
+api-1       | 2026-11-17 11:01:09,997 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:01:09] "[31m[1mPOST /api/reservations HTTP/1.1[0m" 409 -
+api-1       | 2026-11-17 11:01:09,997 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:01:09] "[31m[1mPOST /api/reservations HTTP/1.1[0m" 409 -
+api-1       | 2026-11-17 11:01:09,999 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:01:09] "[31m[1mPOST /api/reservations HTTP/1.1[0m" 409 -
+api-1       | 2026-11-17 11:01:10,001 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:01:10] "[31m[1mPOST /api/reservations HTTP/1.1[0m" 409 -
+api-1       | 2026-11-17 11:01:10,014 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:01:10] "[31m[1mPOST /api/reservations HTTP/1.1[0m" 409 -
+api-1       | 2026-11-17 11:01:10,016 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:01:10] "[31m[1mPOST /api/reservations HTTP/1.1[0m" 409 -
+api-1       | 2026-11-17 11:01:10,027 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:01:10] "[31m[1mPOST /api/reservations HTTP/1.1[0m" 409 -
+api-1       | 2026-11-17 11:01:10,027 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:01:10] "[31m[1mPOST /api/reservations HTTP/1.1[0m" 409 -
+api-1       | 2026-11-17 11:01:10,029 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:01:10] "[31m[1mPOST /api/reservations HTTP/1.1[0m" 409 -
+rabbitmq-1  | 2026-11-17 11:01:08.313562+00:00 [info] <0.906.0> closing AMQP connection (172.18.0.5:37596 -> 172.18.0.3:5672, vhost: '/', user: 'cinema', duration: '1M, 27s')[0m
+api-1       | 2026-11-17 11:01:10,030 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:01:10] "[31m[1mPOST /api/reservations HTTP/1.1[0m" 409 -
+api-1       | 2026-11-17 11:01:10,036 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:01:10] "[31m[1mPOST /api/reservations HTTP/1.1[0m" 409 -
+api-1       | 2026-11-17 11:01:10,038 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:01:10] "[31m[1mPOST /api/reservations HTTP/1.1[0m" 409 -
+api-1       | 2026-11-17 11:01:10,057 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:01:10] "GET /api/state HTTP/1.1" 200 -
+api-1       | 2026-11-17 11:01:10,433 INFO cinema.publisher outbox_publicada event=d421171a-44c8-4155-acd0-bbb9d1b548c0
+api-1       | 2026-11-17 11:01:10,449 INFO werkzeug 127.0.0.1 - - [17/Nov/2026 11:01:10] "GET /health HTTP/1.1" 200 -
+api-1       | 2026-11-17 11:01:10,607 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:01:10] "[31m[1mPOST /api/reservations HTTP/1.1[0m" 409 -
+api-1       | 2026-11-17 11:01:11,288 INFO werkzeug 172.18.0.1 - - [17/Nov/2026 11:01:11] "GET /api/state HTTP/1.1" 200 -
+postgres-1  | 2026-11-17 11:01:09.956 UTC [590] ERROR:  duplicate key value violates unique constraint "reservations_seat_key"
+postgres-1  | 2026-11-17 11:01:09.956 UTC [590] DETAIL:  Key (seat)=(A5) already exists.
+postgres-1  | 2026-11-17 11:01:09.956 UTC [590] STATEMENT:  INSERT INTO reservations(id,name,seat) VALUES ($1,$2,$3) RETURNING *
+postgres-1  | 2026-11-17 11:01:09.956 UTC [592] ERROR:  duplicate key value violates unique constraint "reservations_seat_key"
+postgres-1  | 2026-11-17 11:01:09.956 UTC [592] DETAIL:  Key (seat)=(A5) already exists.
+postgres-1  | 2026-11-17 11:01:09.956 UTC [592] STATEMENT:  INSERT INTO reservations(id,name,seat) VALUES ($1,$2,$3) RETURNING *
+postgres-1  | 2026-11-17 11:01:09.956 UTC [594] ERROR:  duplicate key value violates unique constraint "reservations_seat_key"
+postgres-1  | 2026-11-17 11:01:09.956 UTC [594] DETAIL:  Key (seat)=(A5) already exists.
+postgres-1  | 2026-11-17 11:01:09.956 UTC [594] STATEMENT:  INSERT INTO reservations(id,name,seat) VALUES ($1,$2,$3) RETURNING *
+postgres-1  | 2026-11-17 11:01:09.956 UTC [593] ERROR:  duplicate key value violates unique constraint "reservations_seat_key"
+postgres-1  | 2026-11-17 11:01:09.956 UTC [593] DETAIL:  Key (seat)=(A5) already exists.
+postgres-1  | 2026-11-17 11:01:09.956 UTC [593] STATEMENT:  INSERT INTO reservations(id,name,seat) VALUES ($1,$2,$3) RETURNING *
+postgres-1  | 2026-11-17 11:01:09.957 UTC [595] ERROR:  duplicate key value violates unique constraint "reservations_seat_key"
+postgres-1  | 2026-11-17 11:01:09.957 UTC [595] DETAIL:  Key (seat)=(A5) already exists.
+postgres-1  | 2026-11-17 11:01:09.957 UTC [595] STATEMENT:  INSERT INTO reservations(id,name,seat) VALUES ($1,$2,$3) RETURNING *
+postgres-1  | 2026-11-17 11:01:09.983 UTC [597] ERROR:  duplicate key value violates unique constraint "reservations_seat_key"
+postgres-1  | 2026-11-17 11:01:09.983 UTC [597] DETAIL:  Key (seat)=(A5) already exists.
+postgres-1  | 2026-11-17 11:01:09.983 UTC [597] STATEMENT:  INSERT INTO reservations(id,name,seat) VALUES ($1,$2,$3) RETURNING *
+postgres-1  | 2026-11-17 11:01:09.983 UTC [596] ERROR:  duplicate key value violates unique constraint "reservations_seat_key"
+postgres-1  | 2026-11-17 11:01:09.983 UTC [596] DETAIL:  Key (seat)=(A5) already exists.
+postgres-1  | 2026-11-17 11:01:09.983 UTC [596] STATEMENT:  INSERT INTO reservations(id,name,seat) VALUES ($1,$2,$3) RETURNING *
+postgres-1  | 2026-11-17 11:01:09.989 UTC [598] ERROR:  duplicate key value violates unique constraint "reservations_seat_key"
+postgres-1  | 2026-11-17 11:01:09.989 UTC [598] DETAIL:  Key (seat)=(A5) already exists.
+postgres-1  | 2026-11-17 11:01:09.989 UTC [598] STATEMENT:  INSERT INTO reservations(id,name,seat) VALUES ($1,$2,$3) RETURNING *
+postgres-1  | 2026-11-17 11:01:09.995 UTC [600] ERROR:  duplicate key value violates unique constraint "reservations_seat_key"
+postgres-1  | 2026-11-17 11:01:09.995 UTC [600] DETAIL:  Key (seat)=(A5) already exists.
+postgres-1  | 2026-11-17 11:01:09.995 UTC [600] STATEMENT:  INSERT INTO reservations(id,name,seat) VALUES ($1,$2,$3) RETURNING *
+postgres-1  | 2026-11-17 11:01:09.995 UTC [599] ERROR:  duplicate key value violates unique constraint "reservations_seat_key"
+postgres-1  | 2026-11-17 11:01:09.995 UTC [599] DETAIL:  Key (seat)=(A5) already exists.
+postgres-1  | 2026-11-17 11:01:09.995 UTC [599] STATEMENT:  INSERT INTO reservations(id,name,seat) VALUES ($1,$2,$3) RETURNING *
+postgres-1  | 2026-11-17 11:01:09.997 UTC [601] ERROR:  duplicate key value violates unique constraint "reservations_seat_key"
+postgres-1  | 2026-11-17 11:01:09.997 UTC [601] DETAIL:  Key (seat)=(A5) already exists.
+postgres-1  | 2026-11-17 11:01:09.997 UTC [601] STATEMENT:  INSERT INTO reservations(id,name,seat) VALUES ($1,$2,$3) RETURNING *
+postgres-1  | 2026-11-17 11:01:10.013 UTC [602] ERROR:  duplicate key value violates unique constraint "reservations_seat_key"
+postgres-1  | 2026-11-17 11:01:10.013 UTC [602] DETAIL:  Key (seat)=(A5) already exists.
+postgres-1  | 2026-11-17 11:01:10.013 UTC [602] STATEMENT:  INSERT INTO reservations(id,name,seat) VALUES ($1,$2,$3) RETURNING *
+postgres-1  | 2026-11-17 11:01:10.015 UTC [603] ERROR:  duplicate key value violates unique constraint "reservations_seat_key"
+postgres-1  | 2026-11-17 11:01:10.015 UTC [603] DETAIL:  Key (seat)=(A5) already exists.
+postgres-1  | 2026-11-17 11:01:10.015 UTC [603] STATEMENT:  INSERT INTO reservations(id,name,seat) VALUES ($1,$2,$3) RETURNING *
+postgres-1  | 2026-11-17 11:01:10.021 UTC [605] ERROR:  duplicate key value violates unique constraint "reservations_seat_key"
+postgres-1  | 2026-11-17 11:01:10.021 UTC [605] DETAIL:  Key (seat)=(A5) already exists.
+postgres-1  | 2026-11-17 11:01:10.021 UTC [605] STATEMENT:  INSERT INTO reservations(id,name,seat) VALUES ($1,$2,$3) RETURNING *
+postgres-1  | 2026-11-17 11:01:10.023 UTC [604] ERROR:  duplicate key value violates unique constraint "reservations_seat_key"
+postgres-1  | 2026-11-17 11:01:10.023 UTC [604] DETAIL:  Key (seat)=(A5) already exists.
+postgres-1  | 2026-11-17 11:01:10.023 UTC [604] STATEMENT:  INSERT INTO reservations(id,name,seat) VALUES ($1,$2,$3) RETURNING *
+postgres-1  | 2026-11-17 11:01:10.023 UTC [607] ERROR:  duplicate key value violates unique constraint "reservations_seat_key"
+postgres-1  | 2026-11-17 11:01:10.023 UTC [607] DETAIL:  Key (seat)=(A5) already exists.
+postgres-1  | 2026-11-17 11:01:10.023 UTC [607] STATEMENT:  INSERT INTO reservations(id,name,seat) VALUES ($1,$2,$3) RETURNING *
+postgres-1  | 2026-11-17 11:01:10.028 UTC [606] ERROR:  duplicate key value violates unique constraint "reservations_seat_key"
+postgres-1  | 2026-11-17 11:01:10.028 UTC [606] DETAIL:  Key (seat)=(A5) already exists.
+postgres-1  | 2026-11-17 11:01:10.028 UTC [606] STATEMENT:  INSERT INTO reservations(id,name,seat) VALUES ($1,$2,$3) RETURNING *
+postgres-1  | 2026-11-17 11:01:10.035 UTC [608] ERROR:  duplicate key value violates unique constraint "reservations_seat_key"
+postgres-1  | 2026-11-17 11:01:10.035 UTC [608] DETAIL:  Key (seat)=(A5) already exists.
+postgres-1  | 2026-11-17 11:01:10.035 UTC [608] STATEMENT:  INSERT INTO reservations(id,name,seat) VALUES ($1,$2,$3) RETURNING *
+postgres-1  | 2026-11-17 11:01:10.037 UTC [609] ERROR:  duplicate key value violates unique constraint "reservations_seat_key"
+postgres-1  | 2026-11-17 11:01:10.037 UTC [609] DETAIL:  Key (seat)=(A5) already exists.
+postgres-1  | 2026-11-17 11:01:10.037 UTC [609] STATEMENT:  INSERT INTO reservations(id,name,seat) VALUES ($1,$2,$3) RETURNING *
+postgres-1  | 2026-11-17 11:01:10.606 UTC [614] ERROR:  duplicate key value violates unique constraint "reservations_seat_key"
+postgres-1  | 2026-11-17 11:01:10.606 UTC [614] DETAIL:  Key (seat)=(A5) already exists.
+postgres-1  | 2026-11-17 11:01:10.606 UTC [614] STATEMENT:  INSERT INTO reservations(id,name,seat) VALUES ($1,$2,$3) RETURNING *

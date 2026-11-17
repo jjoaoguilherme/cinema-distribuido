@@ -1,0 +1,31 @@
+A1 · Demonstração pelo navegador
+
+Emitido · Comprovante 36881c9c-c063-5227-9c1d-5032a2370246 · Reserva 0471bc33-a6ad-41ea-a13d-124c14975f17 · Tue, 17 Nov 2026 11:00:37 GMT
+
+A2 · Disputa 4
+
+Emitido · Comprovante 51f11017-d086-5d42-a367-e019080e836f · Reserva 416bc0ee-0abb-420f-889f-da78d6bcea57 · Tue, 17 Nov 2026 11:01:00 GMT
+
+A3 · Disputa 0
+
+Emitido · Comprovante a3fb11ae-e4c2-5f2b-97ec-9177d5fa9de8 · Reserva dd0ce192-4764-4525-9f25-871a78013d42 · Tue, 17 Nov 2026 11:01:02 GMT
+
+A4 · Disputa 10
+
+Emitido · Comprovante e1cbad25-3abc-5314-847a-639ea4822609 · Reserva 935a1170-be16-4b42-b83c-ff5ae233beb8 · Tue, 17 Nov 2026 11:01:04 GMT
+
+A5 · Disputa 2
+
+Emitido · Comprovante 37ea4c88-3434-5d4a-bd4c-bc952063de9b · Reserva 4568858f-2ffc-475c-aa82-f0ea95420759 · Tue, 17 Nov 2026 11:01:09 GMT
+
+A6 · Teste de falha 1
+
+Emitido · Comprovante 59a87c3d-f191-5261-baf9-017bf8df2e47 · Reserva 727e7d08-0038-4048-9076-edb2954c3c1c · Tue, 17 Nov 2026 11:01:38 GMT
+
+A7 · Teste de falha 2
+
+Emitido · Comprovante 6bb7f4d7-cbd6-5406-a16c-bb954aec6dcd · Reserva c90a8df5-1ccf-4672-9d66-e9a93a7e3180 · Tue, 17 Nov 2026 11:01:40 GMT
+
+A8 · Teste com broker parado
+
+Pendente · Reserva confirmada 17460bc5-da9c-40f3-8f6c-9852cdbbe0d4

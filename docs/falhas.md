@@ -1,7 +1,43 @@
 # Recuperação do consumidor
 
-**Execução neste ambiente: pendente.** Docker, PostgreSQL e RabbitMQ não estão
-disponíveis. Os passos abaixo são um roteiro, não evidência de teste executado.
+**Validado em 17/11/2026 com Docker Desktop.** A suíte completa aprovou 20 testes,
+sem ignorados. A parada e recuperação do consumidor, a indisponibilidade do
+broker e a persistência após recriar containers foram executadas de verdade.
+Os comandos abaixo permitem repetir; os registros estão em `artifacts/entrega-2`.
+
+## Resultados observados
+
+| Verificação | Resultado | Evidência |
+|---|---|---|
+| Suíte com PostgreSQL e RabbitMQ reais | 20 aprovados, 0 ignorados | [JUnit](../artifacts/entrega-2/integracao.xml) |
+| Consumidor parado; reservas A6 e A7 | Confirmadas com comprovantes pendentes | [Antes/depois e auditoria](../artifacts/entrega-2/falha-isolada/result.json) |
+| Consumidor reiniciado | Dois comprovantes emitidos; nenhuma duplicata | [Logs do roteiro](../artifacts/entrega-2/falha-isolada/containers.log) |
+| Crash após commit e antes do ack | Reentrega real, comprovante existente, ack enviado | [Crash](../artifacts/entrega-2/subprocessos/test_consumer_crash_after_comm0/crash.log) e [recuperação](../artifacts/entrega-2/subprocessos/test_consumer_crash_after_comm0/recovery.log) |
+| RabbitMQ parado; reserva A8 pela página | Reserva confirmada; 1 evento e 1 comprovante pendentes | [Auditoria](../artifacts/entrega-2/broker-parado.json) e [página](../artifacts/entrega-2/pagina-pendente.jpg) |
+| RabbitMQ reiniciado | Comprovante emitido, pendências zeradas | [Auditoria](../artifacts/entrega-2/broker-recuperado.json) e [página](../artifacts/entrega-2/pagina-recuperada.jpg) |
+| PostgreSQL e RabbitMQ recriados, mantendo volumes | Reservas preservadas; mensagem não consumida continuou na fila | [Comandos, estado e contagens](../artifacts/entrega-2/persistencia-volumes.json) |
+| Auditoria final | 12 reservas, 12 comprovantes, 0 pendências e 0 duplicatas | [JSON](../artifacts/entrega-2/auditoria-final.json) |
+
+A primeira tentativa do roteiro coincidiu com uma disputa disparada no navegador.
+Essa disputa ocupou A5 antes da reserva do roteiro, que recebeu HTTP 409 e
+encerrou como falha de execução. Não foi falha de exclusividade: o conflito
+foi corretamente rejeitado. O assistente repetiu o roteiro isoladamente,
+usando A6/A7, e ele passou. A tentativa inicial foi preservada em
+[falha/result.json](../artifacts/entrega-2/falha/result.json), sem ocultá-la.
+
+Trechos reais do teste automatizado (horários UTC):
+
+```text
+2026-11-17 11:00:10,608 WARNING __main__ falha_injetada_antes_ack reservation=acba0c7d-a348-4c57-bd24-63cd47452bc6
+2026-11-17 11:00:11,266 INFO __main__ comprovante_salvo reservation=acba0c7d-a348-4c57-bd24-63cd47452bc6 novo=False redelivered=True
+2026-11-17 11:00:11,266 INFO __main__ ack_enviado reservation=acba0c7d-a348-4c57-bd24-63cd47452bc6
+```
+
+No teste dos volumes, o consumidor estava parado e o evento já havia sido
+confirmado pelo broker (`pending_events=0`, `pending_receipts=1`). A fila tinha
+uma mensagem pronta antes e depois de recriar PostgreSQL/RabbitMQ. Após iniciar
+o consumidor, a pendência foi resolvida. Os dados das 11 reservas anteriores
+foram comparados integralmente e permaneceram iguais. Não foram removidos volumes.
 
 ## Continuidade e recuperação
 
@@ -86,7 +122,10 @@ e exige vhost terminado em `-test`. `tests/test_postgres.py` verifica:
 
 Esses testes não substituem o roteiro de parada do container: verifique ambos.
 Para preservar os logs dos subprocessos de teste, adicione
-`--basetemp=/tmp/cinema-tests` e copie esse diretório do container após a suíte.
+`--basetemp=/tmp/cinema-tests` e copie os arquivos `crash.log` e `recovery.log`
+do subdiretório `test_consumer_crash_after_comm0`. No Windows, evite copiar os
+links simbólicos `*current` gerados pelo pytest: a cópia pode exigir privilégio
+adicional. Os dois arquivos reais foram preservados nesta validação.
 
 ## Indisponibilidade do broker (verificação complementar)
 
