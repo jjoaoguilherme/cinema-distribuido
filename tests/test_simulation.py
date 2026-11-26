@@ -5,10 +5,10 @@ from cinema.simulation import benchmark, row_masks, simulate
 
 
 def test_groups_cannot_bridge_gaps_or_rows():
-    # Mesma capacidade de 8, mas um retrato contíguo e outro fragmentado.
+
     contiguous = row_masks(["A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8"])
     fragmented = row_masks(["A1", "A3", "A5", "A7", "B1", "B3", "B5", "B7"])
-    # Para semente 0 o primeiro grupo tem 4 clientes.
+
     assert simulate(0, contiguous, 1) == (4, 0)
     assert simulate(0, fragmented, 1) == (0, 4)
 

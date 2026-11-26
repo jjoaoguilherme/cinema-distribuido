@@ -1,4 +1,4 @@
-"""Configuração comum do broker; as conexões nunca são compartilhadas entre threads."""
+
 import os
 
 import pika

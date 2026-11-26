@@ -1,7 +1,8 @@
-"""Carga HTTP real; cada execução ocupa um assento previamente livre."""
+
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
+from math import ceil
 from statistics import mean, median
 import threading
 from time import perf_counter
@@ -38,7 +39,7 @@ def race(url, seat, attempts=20):
                 errors=sum(s not in (201, 409) for s, _ in responses),
                 elapsed_s=perf_counter() - started,
                 latency_ms=dict(min=min(times), mean=mean(times), median=median(times),
-                                p95=times[max(0, __import__('math').ceil(.95 * len(times)) - 1)],
+                                p95=times[ceil(.95 * len(times)) - 1],
                                 max=max(times)),
                 statuses=[s for s, _ in responses])
 

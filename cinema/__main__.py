@@ -11,7 +11,7 @@ if __name__ == "__main__":
     stop = threading.Event()
     publisher = start_publisher(stop)
     try:
-        # Um único processo de API com threads, sem reloader duplicando rotinas.
+
         app.run(host="0.0.0.0", port=int(os.getenv("PORT", "5000")),
                 threaded=True, use_reloader=False)
     finally:

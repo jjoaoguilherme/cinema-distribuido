@@ -1,4 +1,4 @@
-"""Outbox publicada pela thread da API, com tentativas após indisponibilidade."""
+
 import json
 import logging
 import threading
@@ -12,8 +12,8 @@ log = logging.getLogger(__name__)
 
 
 def publish_one(channel):
-    # Lock curto no evento: protege inclusive uma eventual segunda instância.
-    # Falha após publish e antes do commit pode republicar. O consumidor deduplica.
+
+
     with db.connect() as conn:
         row = conn.execute("""SELECT id,payload FROM outbox WHERE published_at IS NULL
             ORDER BY created_at LIMIT 1 FOR UPDATE SKIP LOCKED""").fetchone()
@@ -23,7 +23,7 @@ def publish_one(channel):
             body=json.dumps(row["payload"]).encode(),
             properties=pika.BasicProperties(delivery_mode=2, content_type="application/json",
                                             message_id=row["id"]))
-        # Em BlockingChannel com confirm_delivery(), basic_publish espera ack ou lança.
+
         conn.execute("UPDATE outbox SET published_at=now() WHERE id=%s", (row["id"],))
     log.info("outbox_publicada event=%s", row["id"])
     return True
@@ -42,7 +42,7 @@ def run(stop):
                 if not found:
                     stop.wait(.5)
         except Exception as exc:
-            # Não imprimir URLs contendo credenciais nos logs.
+
             log.warning("publicacao_pendente retry=2s erro=%s", type(exc).__name__)
             stop.wait(2)
         finally:

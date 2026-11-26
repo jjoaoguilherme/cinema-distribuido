@@ -1,4 +1,4 @@
-"""Somente leitura: contagens reais para verificar recuperação e duplicidade."""
+
 import json
 
 from cinema import db

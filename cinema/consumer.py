@@ -1,4 +1,4 @@
-"""Serviço separado: comprovante persistido antes do ack manual."""
+
 import json
 import logging
 import os
@@ -20,7 +20,7 @@ def process(channel, method, body):
     created = db.save_receipt(event["reservation_id"])
     log.info("comprovante_salvo reservation=%s novo=%s redelivered=%s",
              event["reservation_id"], created, method.redelivered)
-    # Injeção explícita para comprovar a janela commit -> ack, apenas em teste.
+
     if created and os.getenv("CRASH_AFTER_SAVE") == "1":
         log.warning("falha_injetada_antes_ack reservation=%s", event["reservation_id"])
         logging.shutdown()
@@ -43,7 +43,7 @@ def run(stop):
                 if method is not None:
                     process(channel, method, body)
         except Exception as exc:
-            # Sem ack; fechar a conexão devolve a mensagem à fila.
+
             log.warning("consumo_interrompido retry=2s erro=%s", type(exc).__name__)
             stop.wait(2)
         finally:

@@ -3,48 +3,100 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Cinema • Sistemas Distribuídos</title>
+  <meta name="description" content="Apresentação da Entrega 2: reservas de cinema, comunicação assíncrona, paralelismo e recuperação de falhas.">
+  <title>Cinema · Entrega 2</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='presentation.js') }}"></script>
 </head>
 <body>
-<header><span class="eyebrow">SISTEMAS DISTRIBUÍDOS / DEMONSTRAÇÃO</span>
-  <h1>Uma sala. 48 assentos.</h1>
-  <p>Concorrência, persistência e comprovantes em uma sessão fixa de cinema.</p>
+<a class="skip-link" href="#content">Ir ao conteúdo</a>
+<header class="site-header wrap">
+  <a class="brand" href="#overview" aria-label="Cinema, visão geral"><span class="brand-mark" aria-hidden="true">C</span><span>Cinema<span class="brand-sub">Sistemas Distribuídos</span></span></a>
+  <div class="header-meta"><span class="tag">ENTREGA 2</span><span id="connection" class="connection" role="status">Consultando dados…</span></div>
 </header>
-<main>
-  <section aria-labelledby="room-title">
-    <h2 id="room-title">01 / Sala de cinema</h2>
-    <p class="screen">TELA</p>
-    <div id="seats" class="seats" aria-label="Mapa de assentos"></div>
-    <p class="legend">Livre: claro · Selecionado: azul · Reservado: cinza</p>
-    <form id="booking">
-      <label>Seu nome<input id="name" required maxlength="80" autocomplete="name" placeholder="Nome para a reserva"></label>
-      <button id="reserve" type="submit">Reservar assento</button>
-    </form>
-    <p id="booking-result" role="status" aria-live="polite">Selecione um assento livre.</p>
+<div class="nav-shell">
+  <nav class="wrap nav" aria-label="Seções do sistema" role="tablist">
+    <button id="tab-overview" type="button" role="tab" aria-controls="overview" aria-selected="true" data-tab="overview">Visão geral</button>
+    <button id="tab-booking" type="button" role="tab" aria-controls="booking-panel" aria-selected="false" tabindex="-1" data-tab="booking-panel">Reservas</button>
+    <button id="tab-race" type="button" role="tab" aria-controls="race-panel" aria-selected="false" tabindex="-1" data-tab="race-panel">Concorrência</button>
+    <button id="tab-performance" type="button" role="tab" aria-controls="performance-panel" aria-selected="false" tabindex="-1" data-tab="performance-panel">Paralelismo</button>
+    <button id="tab-failure" type="button" role="tab" aria-controls="failure-panel" aria-selected="false" tabindex="-1" data-tab="failure-panel">Falhas</button>
+    <button id="tab-evidence" type="button" role="tab" aria-controls="evidence-panel" aria-selected="false" tabindex="-1" data-tab="evidence-panel">Evidências</button>
+  </nav>
+</div>
+<main id="content" class="wrap">
+  <section id="overview" class="panel" role="tabpanel" aria-labelledby="tab-overview">
+    <div class="hero">
+      <div><p class="eyebrow">DO PROTÓTIPO LOCAL AO SISTEMA DISTRIBUÍDO</p><h1>Da reserva<br>ao comprovante.</h1><p class="lead">Um assento, uma confirmação. Dois serviços cooperando para manter o fluxo, mesmo quando a emissão de comprovantes precisa esperar.</p><div class="actions"><button type="button" data-go="booking-panel">Abrir reservas</button><button type="button" class="button-secondary" data-file="readme">Abrir guia do projeto</button></div></div>
+      <aside class="evolution"><span class="tag tag-light">A EVOLUÇÃO</span><div><span class="overline">PARTE 1</span><h3>Um processo.</h3><p>Flask + SQLite, concorrência com threads e comprovante gerado na reserva.</p></div><div class="evolution-divider"></div><div><span class="overline">PARTE 2</span><h3>Responsabilidades separadas.</h3><p>API + consumidor, PostgreSQL, RabbitMQ e processos para o cálculo paralelo.</p></div></aside>
+    </div>
+    <div class="section-heading"><div><p class="eyebrow">ARQUITETURA</p><h2>Confirmar agora. Processar depois.</h2></div><button class="button-text" type="button" data-file="compose">Ver configuração dos serviços</button></div>
+    <div class="card architecture">
+      <div class="flow-label">RESERVA · transação no banco</div>
+      <div class="flow" aria-label="Página envia a reserva para API, que grava reserva e evento no PostgreSQL">
+        <div class="flow-node"><span class="node-kind">CLIENTE</span><strong>Página web</strong><span>Consulta e solicita</span></div><span class="connector" aria-hidden="true">→</span>
+        <div class="flow-node node-blue"><span class="node-kind">SERVIÇO DE APLICAÇÃO</span><strong>API de reservas</strong><span>Valida e confirma</span></div><span class="connector" aria-hidden="true">→</span>
+        <div class="flow-node"><span class="node-kind">PERSISTÊNCIA</span><strong>PostgreSQL</strong><span>Reserva + evento na outbox</span></div>
+      </div>
+      <div class="flow-label async-label">COMPROVANTE · comunicação assíncrona</div>
+      <div class="flow" aria-label="Publicador na API lê a outbox, envia ao RabbitMQ e o consumidor salva o comprovante no mesmo PostgreSQL">
+        <div class="flow-node node-blue"><span class="node-kind">DENTRO DA API</span><strong>Publicador da outbox</strong><span>Publica com confirmação</span></div><span class="connector" aria-hidden="true">→</span>
+        <div class="flow-node"><span class="node-kind">BROKER</span><strong>RabbitMQ</strong><span>Fila durável e mensagem persistente</span></div><span class="connector" aria-hidden="true">→</span>
+        <div class="flow-node node-green"><span class="node-kind">SERVIÇO DE APLICAÇÃO</span><strong>Consumidor</strong><span>Salva no PostgreSQL e envia ack</span></div>
+      </div>
+      <p class="caption">Quatro containers. Dois serviços de aplicação. O publicador é uma thread da API; a simulação cria processos temporários no mesmo container da API.</p>
+    </div>
+    <div class="section-heading"><div><p class="eyebrow">VERIFICAÇÕES DO SISTEMA</p><h2>Funcionalidades e garantias</h2></div></div>
+    <div class="requirements">
+      <button class="requirement" type="button" data-go="booking-panel"><span class="requirement-label">Sistema completo</span><strong>Reserva até o comprovante</strong><span>Fluxo real entre serviços e banco.</span><span class="text-link">Mostrar reservas</span></button>
+      <button class="requirement" type="button" data-go="failure-panel"><span class="requirement-label">Comunicação assíncrona</span><strong>Trabalho que pode esperar</strong><span>Outbox, confirmação, ack e reprocessamento.</span><span class="text-link">Mostrar mensagens e recuperação</span></button>
+      <button class="requirement" type="button" data-go="performance-panel"><span class="requirement-label">Paralelismo</span><strong>Dividir e medir</strong><span>Mesmas entradas, resultados equivalentes.</span><span class="text-link">Comparar execuções</span></button>
+      <button class="requirement" type="button" data-go="evidence-panel"><span class="requirement-label">Avaliação de desempenho</span><strong>Números com contexto</strong><span>Metodologia, repetições, ambiente e gargalos.</span><span class="text-link">Consultar evidências</span></button>
+      <button class="requirement" type="button" data-go="race-panel"><span class="requirement-label">Consistência</span><strong>Um assento, uma reserva</strong><span>Solicitações simultâneas e conflito tratado.</span><span class="text-link">Executar disputa</span></button>
+      <button class="requirement" type="button" data-go="failure-panel"><span class="requirement-label">Tolerância a falhas</span><strong>Parar e recuperar</strong><span>Reservas continuam; comprovantes aguardam.</span><span class="text-link">Acompanhar falha</span></button>
+    </div>
   </section>
-  <section aria-labelledby="reservations-title">
-    <h2 id="reservations-title">02 / Reservas e comprovantes</h2>
-    <p>Dados persistidos no sistema. Atualização a cada 2 segundos.</p>
-    <p id="connection" role="status"></p>
-    <div id="reservations"></div>
+
+  <section id="booking-panel" class="panel" role="tabpanel" aria-labelledby="tab-booking" hidden>
+    <div class="page-heading"><div><p class="eyebrow">FLUXO COMPLETO · DADOS AO VIVO</p><h1>Escolha. Reserve. Confira.</h1><p>Uma sessão fixa com 48 assentos. A reserva é confirmada antes do processamento assíncrono do comprovante.</p></div><span class="tag tag-live">DADOS DO BANCO</span></div>
+    <div class="stats"><div><span>Livres</span><strong id="free-count">—</strong></div><div><span>Reservados</span><strong id="reserved-count">—</strong></div><div><span>Comprovantes emitidos</span><strong id="receipt-count">—</strong></div><div><span>Comprovantes pendentes</span><strong id="pending-count">—</strong></div></div>
+    <div class="columns">
+      <section class="card" aria-labelledby="room-title"><div class="card-heading"><h2 id="room-title">Sala de cinema</h2><span id="selected-seat" class="caption">Nenhum assento selecionado</span></div><p class="screen">TELA</p><div id="seats" class="seats" aria-label="Mapa de assentos"></div><div class="legend"><span><i class="swatch free"></i>Livre</span><span><i class="swatch selected"></i>Selecionado</span><span><i class="swatch reserved"></i>Reservado</span></div><form id="booking"><label for="name">Nome para a reserva</label><input id="name" required maxlength="80" autocomplete="name" placeholder="Seu nome"><button id="reserve" type="submit">Confirmar reserva</button></form><p id="booking-result" class="result" role="status" aria-live="polite">Selecione um assento livre para começar.</p></section>
+      <section class="card" aria-labelledby="reservations-title"><div class="card-heading"><h2 id="reservations-title">Reservas e comprovantes</h2><span class="caption">Atualização a cada 2 s</span></div><div id="reservations" aria-live="off"><p>Consultando reservas…</p></div></section>
+    </div>
+    <div class="concepts"><article><span class="tag">CONSISTÊNCIA FORTE</span><h3>Exclusividade do assento</h3><p>A restrição <code>UNIQUE(seat)</code> arbitra a disputa no PostgreSQL. Uma transação vence; as outras recebem HTTP 409.</p></article><article><span class="tag">CONSISTÊNCIA EVENTUAL</span><h3>Comprovante após a confirmação</h3><p>A reserva já existe enquanto o consumidor processa o evento. O estado muda de pendente para emitido quando o comprovante é salvo.</p></article></div>
   </section>
-  <section aria-labelledby="race-title">
-    <h2 id="race-title">03 / Teste de concorrência</h2>
-    <p>20 tentativas HTTP para o mesmo assento. Este teste cria uma reserva real e ocupa o assento.</p>
-    <label>Assento livre<select id="race-seat"></select></label>
-    <button id="race" type="button">Disputar com 20 tentativas</button>
-    <p id="race-result" role="status" aria-live="polite">Aguardando execução.</p>
+
+  <section id="race-panel" class="panel" role="tabpanel" aria-labelledby="tab-race" hidden>
+    <div class="page-heading"><div><p class="eyebrow">CONCORRÊNCIA · CONSISTÊNCIA</p><h1>Vinte tentativas.<br>Um único assento.</h1><p>Solicitações HTTP reais para verificar se a regra de exclusividade se mantém sob disputa.</p></div><span class="tag tag-live">EXECUÇÃO AO VIVO</span></div>
+    <div class="columns"><section class="card"><h2>Disputa de reserva</h2><p class="notice">Este teste cria uma reserva real e ocupa o assento escolhido.</p><label for="race-seat">Assento livre</label><select id="race-seat"></select><button id="race" type="button">Disparar 20 solicitações</button><p id="race-result" class="result" role="status" aria-live="polite">Aguardando execução.</p><div id="race-details" hidden><h3>Respostas individuais</h3><div class="response-grid" id="race-responses"></div></div></section><aside class="card explainer"><h2>O que observar</h2><dl class="explain-list"><div><dt>1 aceite · HTTP 201</dt><dd>A primeira transação que confirma a reserva.</dd></div><div><dt>19 conflitos · HTTP 409</dt><dd>As outras solicitações encontram o assento já reservado.</dd></div><div><dt>0 erros inesperados</dt><dd>Falhas de rede e respostas diferentes são contadas separadamente.</dd></div></dl><p>As threads da API são concorrentes, mas a proteção entre processos está na restrição única do banco.</p><p class="caption">O navegador pode limitar conexões simultâneas. O benchmark registrado usa um cliente Python com 20 threads e uma barreira de início.</p><div class="actions"><button class="button-secondary" type="button" data-file="reservation-code">Ver transação</button><button class="button-secondary" type="button" data-file="schema-code">Ver restrições</button></div></aside></div>
   </section>
-  <section aria-labelledby="performance-title">
-    <h2 id="performance-title">04 / Desempenho</h2>
-    <p>Simula a chegada de grupos de 1 a 5 pessoas buscando lugares juntos na mesma fileira. A análise lê os assentos livres e não cria reservas.</p>
-    <p>20.000 simulações × 80 grupos, mesmas sementes. O tempo paralelo inclui a criação dos processos.</p>
-    <button id="performance" type="button">Comparar sequencial e paralelo</button>
-    <p id="performance-result" role="status" aria-live="polite">Aguardando execução.</p>
+
+  <section id="performance-panel" class="panel" role="tabpanel" aria-labelledby="tab-performance" hidden>
+    <div class="page-heading"><div><p class="eyebrow">PARALELISMO · AVALIAÇÃO DE DESEMPENHO</p><h1>O mesmo trabalho.<br>Mais de um processo.</h1><p>Grupos de 1 a 5 pessoas buscam assentos contíguos na mesma fileira. A análise usa um retrato da sala e não cria reservas.</p></div><button class="button-secondary" type="button" data-file="parallel-code">Ver trecho paralelo</button></div>
+    <div class="columns"><section class="card"><h2>Executar comparação</h2><div class="form-grid"><div><label for="performance-volume">Cenários por versão</label><select id="performance-volume"><option value="20000">20.000 · carga de CPU</option><option value="100">100 · observar sobrecarga</option></select></div><div><label for="performance-repeats">Repetições</label><select id="performance-repeats"><option value="1">1 · demonstração</option><option value="3">3 · benchmark</option></select></div></div><p class="caption">80 grupos por cenário · semente inicial 42 · até 4 processos, conforme os recursos disponíveis.</p><button id="performance" type="button">Comparar sequencial e paralelo</button><p id="performance-result" class="result" role="status" aria-live="polite">Aguardando execução. Os resultados aparecerão após o cálculo.</p><div id="performance-output" hidden><div class="timing-bars"><div><span>Sequencial</span><div class="bar-track"><div id="sequential-bar" class="bar"></div></div><strong id="sequential-time"></strong></div><div><span>Paralelo</span><div class="bar-track"><div id="parallel-bar" class="bar parallel"></div></div><strong id="parallel-time"></strong></div></div><div class="table-scroll"><table><caption>Repetições desta execução</caption><thead><tr><th>Rodada</th><th>Sequencial</th><th>Paralelo</th><th>Ganho</th><th>Equivalentes</th></tr></thead><tbody id="performance-runs"></tbody></table></div><p id="performance-reading"></p><button type="button" id="download-benchmark" class="button-secondary">Baixar esta medição (.json)</button></div></section><aside class="card explainer"><h2>Como a comparação funciona</h2><ol class="steps"><li><strong>Retrato único.</strong> As duas versões recebem os mesmos assentos livres.</li><li><strong>Cenários independentes.</strong> Cada cenário usa sua própria semente; nenhum altera o outro.</li><li><strong>Divisão em lotes.</strong> <code>ProcessPoolExecutor</code> distribui os lotes entre processos.</li><li><strong>Conferência completa.</strong> A lista de resultados sequenciais e paralelos precisa ser igual.</li><li><strong>Medição completa.</strong> O tempo paralelo inclui criação, comunicação e encerramento do pool.</li></ol><p>Ganho = tempo sequencial ÷ tempo paralelo. Em cargas pequenas, iniciar processos pode custar mais do que o cálculo.</p><button class="button-text" type="button" data-file="benchmark-report">Ler metodologia e benchmark registrado</button></aside></div>
+  </section>
+
+  <section id="failure-panel" class="panel" role="tabpanel" aria-labelledby="tab-failure" hidden>
+    <div class="page-heading"><div><p class="eyebrow">MENSAGENS · TOLERÂNCIA A FALHAS</p><h1>O consumidor para.<br>A reserva continua.</h1><p>Acompanhe os dados antes, durante e depois da interrupção. A parada dos containers é feita pelo terminal.</p></div><span class="tag tag-live">AUDITORIA AO VIVO</span></div>
+    <p id="audit-status" class="notice" role="status">Consultando a auditoria do banco…</p>
+    <div class="stats"><div><span>Reservas</span><strong data-audit="reservations">—</strong></div><div><span>Comprovantes</span><strong data-audit="receipts">—</strong></div><div><span>Eventos na outbox pendentes</span><strong data-audit="pending_events">—</strong></div><div><span>Comprovantes pendentes</span><strong data-audit="pending_receipts">—</strong></div></div>
+    <div class="columns"><section class="card"><h2>Teste de falha e recuperação</h2><ol class="steps"><li><strong>Registre o ponto de partida.</strong><div class="actions"><button type="button" id="capture-baseline" class="button-secondary">Registrar contagens iniciais</button></div><p id="baseline-status" class="caption">Nenhum ponto de partida registrado nesta página.</p></li><li><strong>Pare o consumidor pelo terminal.</strong><div class="command"><code>docker compose stop consumer</code><button type="button" data-copy="docker compose stop consumer" class="copy-button">Copiar</button></div></li><li><strong>Faça uma nova reserva.</strong> Ela deve ser confirmada e seu comprovante ficar pendente.<div class="actions"><button type="button" class="button-text" data-go="booking-panel">Abrir reservas</button></div></li><li><strong>Retome o consumidor.</strong><div class="command"><code>docker compose start consumer</code><button type="button" data-copy="docker compose start consumer" class="copy-button">Copiar</button></div></li><li><strong>Confira a recuperação e os logs.</strong><div class="command"><code>docker compose logs --since 2m consumer</code><button type="button" data-copy="docker compose logs --since 2m consumer" class="copy-button">Copiar</button></div></li></ol><div class="table-scroll"><table><caption>Comparação das contagens do banco</caption><thead><tr><th>Verificação</th><th>Inicial</th><th>Atual</th></tr></thead><tbody id="audit-comparison"></tbody></table></div><p id="recovery-reading" class="result" role="status">Registre as contagens iniciais para acompanhar as diferenças.</p></section><aside class="card explainer"><h2>Por que o trabalho não se perde?</h2><dl class="explain-list"><div><dt>Reserva + evento</dt><dd>São salvos na mesma transação. Se ela falhar, ambos são desfeitos.</dd></div><div><dt>Publicação confirmada</dt><dd>O evento só é marcado como publicado após a confirmação do RabbitMQ.</dd></div><div><dt>Commit antes do ack</dt><dd>O consumidor confirma a mensagem depois de salvar o comprovante.</dd></div><div><dt>Reentrega idempotente</dt><dd>Uma reserva tem apenas um comprovante, mesmo se o evento for recebido novamente.</dd></div></dl><p class="notice">A auditoria consulta o banco. Ela não verifica se o processo do consumidor está ativo. Confirme a parada e a retomada no terminal.</p><details><summary>Testes complementares e limitações</summary><p>Para comprovar reentrega, há um teste de queda após salvar e antes do ack. Para testar o broker, pare o RabbitMQ e acompanhe a outbox. Os procedimentos estão no relatório.</p><p>Sem replicação ou failover: falha do PostgreSQL impede novas reservas. Volumes não substituem backup. Mensagens inválidas exigem correção.</p><button class="button-text" type="button" data-file="failures-report">Abrir procedimento completo</button></details><div class="actions"><button type="button" class="button-secondary" data-file="publisher-code">Ver publicador</button><button type="button" class="button-secondary" data-file="consumer-code">Ver consumidor</button></div></aside></div>
+  </section>
+
+  <section id="evidence-panel" class="panel" role="tabpanel" aria-labelledby="tab-evidence" hidden>
+    <div class="page-heading"><div><p class="eyebrow">METODOLOGIA · REGISTROS · ENTREGA</p><h1>Mostre o resultado.<br>Abra a evidência.</h1><p>Os registros abaixo pertencem a execuções anteriores. As demonstrações nas outras abas produzem os dados da execução atual.</p></div><span class="tag">REGISTROS HISTÓRICOS</span></div>
+    <p id="history-status" class="notice" role="status">Carregando registros disponíveis…</p>
+    <div id="history-summary" class="stats"></div>
+    <div class="columns"><section class="card"><h2>Benchmark registrado em container</h2><p id="history-method"></p><div class="table-scroll"><table><caption>Resultados históricos · não são uma medição da execução atual</caption><thead><tr><th>Rodada</th><th>Sequencial</th><th>Paralelo</th><th>Ganho</th></tr></thead><tbody id="history-runs"></tbody></table></div><p id="history-interpretation"></p><button class="button-text" type="button" data-file="benchmark-report">Abrir relatório com ambiente e metodologia</button></section><section class="card"><h2>Concorrência e recuperação registradas</h2><div class="table-scroll"><table><caption>Disputas HTTP com PostgreSQL</caption><thead><tr><th>Rodada</th><th>Aceites</th><th>Conflitos</th><th>Erros</th></tr></thead><tbody id="history-races"></tbody></table></div><p id="history-recovery"></p><div class="actions"><button type="button" class="button-secondary" data-file="failure-log">Logs de recuperação</button><button type="button" class="button-secondary" data-file="redelivery-log">Log de reentrega</button></div></section></div>
+    <div class="section-heading"><div><p class="eyebrow">CONSULTA DURANTE A APRESENTAÇÃO</p><h2>Documentação, código e arquivos brutos</h2></div></div><div id="evidence-files" class="file-grid"></div>
+
   </section>
 </main>
-<footer>Projeto acadêmico · Uma sessão fixa · Sem pagamento ou cancelamento</footer>
+<footer class="wrap"><span>Cinema · Uma sessão fixa · 48 assentos</span><span>Arquitetura distribuída, concorrência e paralelismo.</span></footer>
+<dialog id="file-dialog" aria-labelledby="file-title"><div class="dialog-heading"><div><span class="eyebrow">ARQUIVO DO PROJETO</span><h2 id="file-title">Documento</h2></div><button id="close-file" type="button" class="button-secondary">Fechar</button></div><p id="file-path" class="caption"></p><pre id="file-content"></pre><a id="file-open" target="_blank" rel="noopener">Abrir em outra aba</a></dialog>
+<p id="copy-status" class="toast" role="status" aria-live="polite" hidden></p>
+<noscript><p class="wrap">Ative o JavaScript para consultar as reservas e executar as demonstrações.</p></noscript>
 </body>
 </html>

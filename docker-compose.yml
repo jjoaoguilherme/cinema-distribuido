@@ -16,7 +16,6 @@ services:
 
   rabbitmq:
     image: rabbitmq:4-alpine
-    # Identidade estável para reencontrar os dados no volume após recriar container.
     hostname: rabbitmq
     environment:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-cinema}

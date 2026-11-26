@@ -1,0 +1,41 @@
+consumer-1  | 2026-11-26 18:39:22,703 INFO pika.adapters.blocking_connection Closing connection (200): Normal shutdown
+consumer-1  | 2026-11-26 18:39:22,705 INFO pika.channel Closing channel (200): 'Normal shutdown' on <Channel number=1 OPEN conn=<SelectConnection OPEN transport=<pika.adapters.utils.io_services_utils._AsyncPlaintextTransport object at 0x73ae28f6dd30> params=<URLParameters host=rabbitmq port=5672 virtual_host=/ ssl=False>>>
+consumer-1  | 2026-11-26 18:39:22,706 INFO pika.channel Received <Channel.CloseOk> on <Channel number=1 CLOSING conn=<SelectConnection OPEN transport=<pika.adapters.utils.io_services_utils._AsyncPlaintextTransport object at 0x73ae28f6dd30> params=<URLParameters host=rabbitmq port=5672 virtual_host=/ ssl=False>>>
+consumer-1  | 2026-11-26 18:39:22,706 INFO pika.connection Closing connection (200): 'Normal shutdown'
+consumer-1  | 2026-11-26 18:39:22,707 INFO pika.adapters.utils.io_services_utils Aborting transport connection: state=1; <socket.socket fd=6, family=2, type=1, proto=6, laddr=('172.18.0.5', 58214), raddr=('172.18.0.2', 5672)>
+consumer-1  | 2026-11-26 18:39:22,707 INFO pika.adapters.utils.io_services_utils _AsyncTransportBase._initate_abort(): Initiating abrupt asynchronous transport shutdown: state=1; error=None; <socket.socket fd=6, family=2, type=1, proto=6, laddr=('172.18.0.5', 58214), raddr=('172.18.0.2', 5672)>
+api-1       | 2026-11-26 18:39:21,662 INFO werkzeug 172.18.0.1 - - [26/Nov/2026 18:39:21] "GET /api/state HTTP/1.1" 200 -
+api-1       | 2026-11-26 18:39:23,060 INFO cinema.app reserva_confirmada reservation=865a91ca-a4a3-4390-af13-568adc2f7dae seat=B7
+consumer-1  | 2026-11-26 18:39:22,707 INFO pika.adapters.utils.io_services_utils Deactivating transport: state=1; <socket.socket fd=6, family=2, type=1, proto=6, laddr=('172.18.0.5', 58214), raddr=('172.18.0.2', 5672)>
+api-1       | 2026-11-26 18:39:23,061 INFO werkzeug 172.18.0.1 - - [26/Nov/2026 18:39:23] "[35m[1mPOST /api/reservations HTTP/1.1[0m" 201 -
+api-1       | 2026-11-26 18:39:23,099 INFO cinema.app reserva_confirmada reservation=041ece89-49bc-4f71-a820-c1800ce1dfed seat=B8
+api-1       | 2026-11-26 18:39:23,099 INFO werkzeug 172.18.0.1 - - [26/Nov/2026 18:39:23] "[35m[1mPOST /api/reservations HTTP/1.1[0m" 201 -
+consumer-1  | 2026-11-26 18:39:22,707 INFO pika.connection AMQP stack terminated, failed to connect, or aborted: opened=True, error-arg=None; pending-error=ConnectionClosedByClient: (200) 'Normal shutdown'
+api-1       | 2026-11-26 18:39:23,138 INFO werkzeug 172.18.0.1 - - [26/Nov/2026 18:39:23] "GET /api/state HTTP/1.1" 200 -
+api-1       | 2026-11-26 18:39:23,185 INFO cinema.publisher outbox_publicada event=a59b576f-1f74-4431-8615-8921ae38991f
+api-1       | 2026-11-26 18:39:23,211 INFO cinema.publisher outbox_publicada event=9146dfde-64f8-4b5c-8bb6-98bf2866d974
+api-1       | 2026-11-26 18:39:23,854 INFO werkzeug 172.18.0.1 - - [26/Nov/2026 18:39:23] "GET /api/state HTTP/1.1" 200 -
+api-1       | 2026-11-26 18:39:24,184 INFO werkzeug 172.18.0.1 - - [26/Nov/2026 18:39:24] "GET /api/state HTTP/1.1" 200 -
+consumer-1  | 2026-11-26 18:39:22,708 INFO pika.connection Stack terminated due to ConnectionClosedByClient: (200) 'Normal shutdown'
+consumer-1  | 2026-11-26 18:39:22,708 INFO pika.adapters.utils.io_services_utils Closing transport socket and unlinking: state=3; <socket.socket fd=6, family=2, type=1, proto=6, laddr=('172.18.0.5', 58214), raddr=('172.18.0.2', 5672)>
+api-1       | 2026-11-26 18:39:24,210 INFO werkzeug 127.0.0.1 - - [26/Nov/2026 18:39:24] "GET /health HTTP/1.1" 200 -
+api-1       | 2026-11-26 18:39:24,519 INFO werkzeug 172.18.0.1 - - [26/Nov/2026 18:39:24] "GET /api/state HTTP/1.1" 200 -
+consumer-1  | 2026-11-26 18:39:22,708 INFO pika.adapters.blocking_connection User-initiated close: result=BlockingConnection__OnClosedArgs(connection=<SelectConnection CLOSED transport=None params=<URLParameters host=rabbitmq port=5672 virtual_host=/ ssl=False>>, error=ConnectionClosedByClient: (200) 'Normal shutdown')
+api-1       | 2026-11-26 18:39:24,847 INFO werkzeug 172.18.0.1 - - [26/Nov/2026 18:39:24] "GET /api/state HTTP/1.1" 200 -
+consumer-1  | 2026-11-26 18:39:24,709 INFO pika.adapters.utils.connection_workflow Pika version 1.4.4 connecting to ('172.18.0.2', 5672)
+consumer-1  | 2026-11-26 18:39:24,709 INFO pika.adapters.utils.io_services_utils Socket connected: <socket.socket fd=6, family=2, type=1, proto=6, laddr=('172.18.0.5', 35482), raddr=('172.18.0.2', 5672)>
+consumer-1  | 2026-11-26 18:39:24,710 INFO pika.adapters.utils.connection_workflow Streaming transport linked up: (<pika.adapters.utils.io_services_utils._AsyncPlaintextTransport object at 0x794a9e385d30>, _StreamingProtocolShim: <SelectConnection PROTOCOL transport=<pika.adapters.utils.io_services_utils._AsyncPlaintextTransport object at 0x794a9e385d30> params=<URLParameters host=rabbitmq port=5672 virtual_host=/ ssl=False>>).
+consumer-1  | 2026-11-26 18:39:24,714 INFO pika.adapters.utils.connection_workflow AMQPConnector - reporting success: <SelectConnection OPEN transport=<pika.adapters.utils.io_services_utils._AsyncPlaintextTransport object at 0x794a9e385d30> params=<URLParameters host=rabbitmq port=5672 virtual_host=/ ssl=False>>
+consumer-1  | 2026-11-26 18:39:24,715 INFO pika.adapters.utils.connection_workflow AMQPConnectionWorkflow - reporting success: <SelectConnection OPEN transport=<pika.adapters.utils.io_services_utils._AsyncPlaintextTransport object at 0x794a9e385d30> params=<URLParameters host=rabbitmq port=5672 virtual_host=/ ssl=False>>
+consumer-1  | 2026-11-26 18:39:24,715 INFO pika.adapters.blocking_connection Connection workflow succeeded: <SelectConnection OPEN transport=<pika.adapters.utils.io_services_utils._AsyncPlaintextTransport object at 0x794a9e385d30> params=<URLParameters host=rabbitmq port=5672 virtual_host=/ ssl=False>>
+consumer-1  | 2026-11-26 18:39:24,715 INFO pika.adapters.blocking_connection Created channel=1
+consumer-1  | 2026-11-26 18:39:24,717 INFO __main__ consumidor_pronto
+consumer-1  | 2026-11-26 18:39:24,718 INFO pika.adapters.blocking_connection Created new queue consumer generator <_QueueConsumerGeneratorInfo params=('cinema.receipts', False, False) consumer_tag='ctag1.2d1c912a25a84aa0b3ac14a2e515fc8b'>
+consumer-1  | 2026-11-26 18:39:24,740 INFO __main__ comprovante_salvo reservation=865a91ca-a4a3-4390-af13-568adc2f7dae novo=True redelivered=False
+consumer-1  | 2026-11-26 18:39:24,740 INFO __main__ ack_enviado reservation=865a91ca-a4a3-4390-af13-568adc2f7dae
+consumer-1  | 2026-11-26 18:39:24,755 INFO __main__ comprovante_salvo reservation=041ece89-49bc-4f71-a820-c1800ce1dfed novo=True redelivered=False
+consumer-1  | 2026-11-26 18:39:24,755 INFO __main__ ack_enviado reservation=041ece89-49bc-4f71-a820-c1800ce1dfed
+rabbitmq-1  | 2026-11-26 18:39:22.708792+00:00 [info] <0.1186.0> closing AMQP connection (172.18.0.5:58214 -> 172.18.0.2:5672, vhost: '/', user: 'cinema', duration: '4M, 17s')[0m
+rabbitmq-1  | 2026-11-26 18:39:24.710857+00:00 [info] <0.1488.0> accepting AMQP connection 172.18.0.5:35482 -> 172.18.0.2:5672[0m
+rabbitmq-1  | 2026-11-26 18:39:24.713790+00:00 [info] <0.1488.0> User 'cinema' authenticated successfully[0m
+rabbitmq-1  | 2026-11-26 18:39:24.714859+00:00 [info] <0.1488.0> connection 172.18.0.5:35482 -> 172.18.0.2:5672: user 'cinema' authenticated and granted access to vhost '/'[0m

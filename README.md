@@ -4,13 +4,19 @@ Projeto acadêmico de Sistemas Distribuídos. Uma sessão fixa com 48 assentos:
 seis fileiras (A–F), oito lugares em cada uma. Consulta, reserva por nome e
 comprovante simples. Sem login, pagamento, catálogo ou cancelamento.
 
-**Estado verificado:** Entrega 1 validada e preservada em `entrega-1`.
-Entrega 2 validada com Docker em **17/11/2026**: **20 testes aprovados, nenhum
-ignorado**, fluxo real no navegador, recuperação do consumidor e do broker,
-reentrega depois do commit antes do ack e persistência dos volumes.
-A auditoria final encontrou **12 reservas e 12 comprovantes, sem pendências
-ou duplicatas**. As versões estão preservadas nas tags `entrega-1` e `entrega-2`.
-[Evidências da validação distribuída](artifacts/entrega-2/).
+**Estado verificado em 26/11/2026:** **32 testes aprovados, nenhum ignorado**,
+com PostgreSQL e RabbitMQ reais em banco e fila exclusivos de teste.
+A parada e recuperação do consumidor foi repetida: duas reservas confirmadas
+durante a interrupção receberam comprovantes após o retorno. A auditoria
+terminou com **19 reservas e 19 comprovantes, sem pendências ou duplicatas**.
+[Testes](artifacts/entrega-2/revisao-2026-11-26.xml) e
+[recuperação](artifacts/entrega-2/revisao-2026-11-26-falha/result.json).
+
+A versão atual está na branch `master`. A tag `entrega-1` preserva o protótipo
+local e `entrega-2` preserva a validação distribuída de 17/11/2026, anterior
+ao painel de seis abas. Os registros anteriores de recuperação do broker,
+reentrega e persistência dos volumes permanecem em
+[evidências da validação distribuída](artifacts/entrega-2/).
 
 ## Executar
 
@@ -20,8 +26,18 @@ Instale Docker com Compose v2 e execute na raiz do repositório:
 docker compose up --build
 ```
 
-Abra [http://localhost:5000](http://localhost:5000). A página tem quatro áreas:
-sala, reservas/comprovantes, disputa real de assento e simulação de CPU.
+Abra [http://localhost:5000](http://localhost:5000). A página tem seis abas:
+visão geral e arquitetura, reservas/comprovantes, concorrência, paralelismo,
+falhas e evidências. A aba de falhas consulta uma auditoria somente de leitura
+e permite comparar contagens antes e depois da demonstração; parar e iniciar
+containers continua sendo uma ação no terminal. O estado do consumidor não é
+inferido das contagens. As evidências históricas têm data e ficam separadas
+das medições feitas na execução atual. Documentos, código selecionado e
+logs registrados podem ser abertos na própria página.
+
+A comparação de desempenho permite 100 ou 20.000 cenários e uma ou três
+repetições. A medição atual pode ser baixada em JSON.
+
 O teste de disputa ocupa um assento real. A análise de desempenho não reserva.
 Não há botão administrativo para derrubar serviços.
 
@@ -58,6 +74,10 @@ e RabbitMQ também têm containers próprios. A API serve a página, consulta
 assentos e grava reservas. O consumidor emite comprovantes. Separá-los permite
 confirmar reservas mesmo com o consumidor parado. A API não depende da saúde
 do RabbitMQ para atender reservas; o consumidor reconecta após falhas.
+
+O consumidor é o serviço específico de emissão de comprovantes, executado
+independentemente da API. Os dois compartilham PostgreSQL e módulos de acesso
+a dados; portanto, há acoplamento de dados, sem isolamento completo por serviço.
 
 **Reservas:** consistência forte para a exclusividade de cada assento. O
 PostgreSQL primário arbitra INSERTs concorrentes por `UNIQUE(seat)`. Como há
@@ -107,6 +127,7 @@ Medição local em 16/11/2026, Python 3.14.10, Windows 11, i7-13650HX,
 | 20.000 cenários × 80 grupos; 3 repetições | 1,671 s | 0,766 s | 2,18× |
 | 100 cenários × 80 grupos; 3 repetições | 0,00886 s | 0,229 s | 0,039× |
 | Docker, retrato real com 41 livres, 20.000 × 80; 3 repetições | 2,118 s | 1,073 s | 1,97× |
+| Docker, 26/11/2026, retrato real com 29 livres, 20.000 × 80; 3 repetições | 1,636 s | 1,191 s | 1,37× |
 
 Todos os resultados foram equivalentes. A carga curta demonstra a sobrecarga
 de criação e comunicação dos processos. A carga maior amortiza esse custo.
@@ -124,8 +145,12 @@ Para ferramentas locais, use Python 3.14:
 
 ```sh
 python -m venv .venv
-# PowerShell: .venv\Scripts\Activate.ps1
-# Linux/macOS: source .venv/bin/activate
+```
+
+Ative o ambiente com `.venv\Scripts\Activate.ps1` no PowerShell ou
+`source .venv/bin/activate` no Linux/macOS. Em seguida:
+
+```sh
 python -m pip install -r requirements-dev.txt
 python -m pytest -q -ra
 python -m scripts.benchmark --snapshot fixtures/sala-vazia.json --repeats 3 --output artifacts/local/simulacao.json
@@ -160,7 +185,6 @@ Use uma cópia de trabalho limpa; comite suas alterações antes de trocar de ve
 git switch --detach entrega-1
 python -m pip install -r requirements-dev.txt
 python -m cinema
-# Em outro terminal, com o mesmo ambiente Python:
 python -m scripts.concurrency --seat A1
 python -m pytest -q
 ```
@@ -171,8 +195,8 @@ Para retornar, use `git switch master`. A branch final usa somente PostgreSQL.
 
 ## Validação final e limites
 
-O build e os healthchecks passaram. As quatro áreas da página foram verificadas
-no navegador. O consumidor foi parado pelo terminal: reservas continuaram
+O build e os healthchecks passaram. A interface atual tem seis abas. As evidências
+visuais de 17/11 correspondem à interface anterior. O consumidor foi parado pelo terminal: reservas continuaram
 confirmadas e os comprovantes foram emitidos após seu retorno. Também houve
 reserva com RabbitMQ parado e posterior publicação da outbox. O teste de
 reentrega real confirmou `novo=False redelivered=True` depois de crash antes do ack.
@@ -183,25 +207,17 @@ e uma mensagem persistente ainda na fila, consumida depois da recuperação.
 registram as execuções, inclusive uma tentativa de teste interrompida por
 interferência de outra reserva e sua repetição isolada aprovada.
 
-Para acessar a versão final validada:
+Para acessar a versão atual:
 
 ```sh
-git switch --detach entrega-2
+git switch master
 ```
+
+A tag `entrega-2` mantém o registro histórico de 17/11; ela não contém as
+alterações posteriores do painel e da documentação.
 
 Não há cluster, replicação, backup automatizado, failover ou alta disponibilidade.
 Falha do PostgreSQL impede reservas. Remover volumes ou perder o disco pode
 perder dados. O Flask de desenvolvimento e as credenciais de exemplo servem
 à demonstração local, não à exposição pública. Uma mensagem inválida fica
 pendente até correção; não há fila de descarte neste escopo mínimo.
-
-## Apresentação sugerida (5–8 minutos)
-
-1. Explique o diagrama e faça uma reserva mostrando o comprovante.
-2. Dispute um assento livre na área 03 e explique a restrição única / HTTP 409.
-3. Pare o consumidor no terminal, reserve e mostre o estado pendente.
-4. Inicie o consumidor e mostre recuperação, logs e auditoria sem duplicatas.
-5. Execute a área 04; mostre sementes, equivalência, tempos e o relatório.
-6. Mostre a tag `entrega-1`, a evolução dos commits e os limites reais.
-
-[Relatório de uso de IA](docs/uso-ia.md).

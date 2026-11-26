@@ -6,4 +6,7 @@ RUN pip install --no-cache-dir -r requirements-dev.txt
 COPY cinema ./cinema
 COPY scripts ./scripts
 COPY tests ./tests
+COPY docs ./docs
+COPY README.md docker-compose.yml ./
+COPY artifacts/entrega-2 ./artifacts/entrega-2
 CMD ["python", "-m", "cinema"]

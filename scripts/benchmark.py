@@ -1,4 +1,4 @@
-"""Benchmark de CPU com retrato da API ou arquivo de entrada explícito."""
+
 import argparse
 from datetime import datetime, timezone
 import json

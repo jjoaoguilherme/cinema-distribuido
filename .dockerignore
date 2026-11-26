@@ -4,4 +4,7 @@ __pycache__
 .pytest_cache
 .env
 *.db
-artifacts
+artifacts/*
+!artifacts/entrega-2/
+tmp/
+output/

@@ -1,4 +1,4 @@
-"""Mede três disputas reais em assentos livres distintos; ocupa três assentos."""
+
 import argparse
 import json
 from pathlib import Path

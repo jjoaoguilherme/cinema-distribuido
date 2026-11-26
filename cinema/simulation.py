@@ -1,4 +1,4 @@
-"""Análise de ocupação por grupos. Nenhuma função deste módulo grava reservas."""
+
 from concurrent.futures import ProcessPoolExecutor
 import hashlib
 import json
@@ -20,7 +20,7 @@ def process_limit(requested=None):
 
 
 def simulate(seed, initial_rows, groups):
-    """Cada inteiro de 8 bits representa os assentos livres de uma fileira."""
+
     rng = random.Random(seed)
     rows = list(initial_rows)
     admitted = refused = 0
@@ -29,8 +29,10 @@ def simulate(seed, initial_rows, groups):
         first_row = rng.randrange(6)
         for offset in range(6):
             row = (first_row + offset) % 6
-            # Interseção dos bits identifica todos os inícios de blocos contíguos.
+
             starts = rows[row]
+            if not starts:
+                continue
             for shift in range(1, size):
                 starts &= rows[row] >> shift
             if starts:
@@ -58,11 +60,11 @@ def row_masks(available_seats):
 def calculate(initial_rows, count, groups, seed, processes, parallel):
     if not parallel:
         return batch((seed, seed + count, initial_rows, groups))
-    # Poucos lotes amortizam IPC; uma semente por cenário independe dos lotes.
+
     chunk = max(1, (count + processes * 4 - 1) // (processes * 4))
     tasks = [(start, min(start + chunk, seed + count), initial_rows, groups)
              for start in range(seed, seed + count, chunk)]
-    # spawn também em Linux: seguro ao chamar a partir de uma thread da API.
+
     with ProcessPoolExecutor(max_workers=processes,
                              mp_context=multiprocessing.get_context("spawn")) as pool:
         return [result for part in pool.map(batch, tasks) for result in part]
@@ -76,7 +78,7 @@ def benchmark(available_seats, count=20000, groups=80, repeats=1, processes=None
     runs = []
     for repetition in range(repeats):
         timings, results = {}, {}
-        # Alterna ordem para reduzir viés de aquecimento.
+
         order = (False, True) if repetition % 2 == 0 else (True, False)
         for parallel in order:
             start = perf_counter()

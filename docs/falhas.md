@@ -1,5 +1,16 @@
 # Recuperação do consumidor
 
+**Revalidação em 26/11/2026:** 32 testes aprovados, nenhum ignorado, usando
+PostgreSQL e RabbitMQ reais em ambiente de teste dedicado
+([JUnit](../artifacts/entrega-2/revisao-2026-11-26.xml)).
+O roteiro de parada do container também foi repetido: reservas B7/B8 confirmadas
+com comprovantes pendentes, seguidas de emissão após iniciar o consumidor.
+Auditoria: 19 reservas, 19 comprovantes, nenhuma pendência ou duplicata.
+[Resultado](../artifacts/entrega-2/revisao-2026-11-26-falha/result.json) e
+[logs](../artifacts/entrega-2/revisao-2026-11-26-falha/containers.log).
+Os testes de parada do broker e recriação dos volumes abaixo são os registros
+de 17/11; essas duas verificações não foram repetidas em 26/11.
+
 **Validado em 17/11/2026 com Docker Desktop.** A suíte completa aprovou 20 testes,
 sem ignorados. A parada e recuperação do consumidor, a indisponibilidade do
 broker e a persistência após recriar containers foram executadas de verdade.
@@ -21,7 +32,7 @@ Os comandos abaixo permitem repetir; os registros estão em `artifacts/entrega-2
 A primeira tentativa do roteiro coincidiu com uma disputa disparada no navegador.
 Essa disputa ocupou A5 antes da reserva do roteiro, que recebeu HTTP 409 e
 encerrou como falha de execução. Não foi falha de exclusividade: o conflito
-foi corretamente rejeitado. O assistente repetiu o roteiro isoladamente,
+foi corretamente rejeitado. O roteiro foi repetido isoladamente,
 usando A6/A7, e ele passou. A tentativa inicial foi preservada em
 [falha/result.json](../artifacts/entrega-2/falha/result.json), sem ocultá-la.
 
@@ -138,7 +149,7 @@ O comprovante deve aparecer. Isso não demonstra failover do broker ou do banco.
 
 `docker compose down` mantém dados. **`docker compose down -v` apaga todos os
 dados de PostgreSQL e RabbitMQ deste projeto.** Execute apenas quando desejar
-reiniciar a apresentação do zero. Sem replicação, falha definitiva do disco
+reiniciar o ambiente de testes do zero. Sem replicação, falha definitiva do disco
 ou remoção dos volumes pode causar perda; persistência não equivale a backup.
 
 O canal usa entrega pelo menos uma vez. Mensagens inválidas ficam sem ack e

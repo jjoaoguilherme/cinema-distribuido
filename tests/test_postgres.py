@@ -27,7 +27,7 @@ def database(monkeypatch):
         pytest.fail("O banco de teste deve ser diferente do banco da aplicação")
     monkeypatch.setenv("DATABASE_URL", url)
     db.init_db()
-    # Limpa SOMENTE o banco de teste explicitamente escolhido pelo operador.
+
     with db.connect() as conn:
         conn.execute("TRUNCATE reservations CASCADE")
     yield
@@ -40,7 +40,7 @@ def test_http_race_and_persistence(database):
     try:
         result = race(f"http://127.0.0.1:{server.server_port}", "A1")
         assert (result["accepted"], result["conflicts"], result["errors"]) == (1, 19, 0)
-        # Uma nova aplicação lê os dados persistidos no PostgreSQL.
+
         state = create_app().test_client().get("/api/state").json
         assert len(state["reservations"]) == 1
         assert sum(s["reserved"] for s in state["seats"]) == 1
@@ -62,7 +62,7 @@ def test_invalid_input(database):
 
 
 def test_atomic_outbox_rollback(database):
-    # Falha SQL real no INSERT da outbox deve desfazer também a reserva.
+
     with db.connect() as conn:
         conn.execute("ALTER TABLE outbox ADD CONSTRAINT test_failure CHECK (false) NOT VALID")
     try:
@@ -110,7 +110,7 @@ def test_confirmed_publish_then_rollback_can_duplicate(broker):
         conn.execute("""ALTER TABLE outbox ADD CONSTRAINT test_failure
                      CHECK (published_at IS NULL) NOT VALID""")
     try:
-        # Broker confirma, mas a marcação no banco falha: mensagem pode repetir.
+
         with pytest.raises(psycopg.errors.CheckViolation):
             publish_one(channel)
         with db.connect() as conn:

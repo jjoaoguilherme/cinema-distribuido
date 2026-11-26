@@ -1,4 +1,4 @@
-"""Persistência PostgreSQL: uma conexão e uma transação por operação."""
+
 import os
 from pathlib import Path
 import uuid
@@ -47,7 +47,7 @@ def reservations():
 
 
 def save_receipt(reservation_id):
-    """Commit antes do retorno; UNIQUE garante um comprovante por reserva."""
+
     receipt_id = str(uuid.uuid5(uuid.NAMESPACE_URL, "cinema:" + reservation_id))
     with connect() as conn:
         inserted = conn.execute("""INSERT INTO receipts(id,reservation_id) VALUES (%s,%s)

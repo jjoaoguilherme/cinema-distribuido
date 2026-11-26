@@ -1,7 +1,7 @@
-"""Para o consumidor pelo terminal, cria duas reservas e registra a recuperação.
 
-Exige Docker Compose e sistema iniciado. Ocupa dois assentos livres de verdade.
-"""
+
+
+
 import argparse
 from datetime import datetime, timezone
 import json

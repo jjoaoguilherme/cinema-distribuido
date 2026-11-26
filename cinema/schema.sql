@@ -1,4 +1,3 @@
--- Há uma única sessão fixa. Por isso seat UNIQUE identifica o assento da sessão.
 CREATE TABLE IF NOT EXISTS reservations (
     id TEXT PRIMARY KEY,
     name TEXT NOT NULL CHECK (length(trim(name)) BETWEEN 1 AND 80),

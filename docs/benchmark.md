@@ -1,5 +1,37 @@
 # Benchmark — medições reais
 
+## Revalidação em container — 26/11/2026
+
+Retrato real com 29 assentos livres, lido uma única vez da API após o teste
+de recuperação. Foram 20.000 cenários × 80 grupos, sementes 42–20041,
+três repetições e quatro processos. Python 3.14.10, Linux sobre WSL2,
+20 CPUs disponíveis reportadas ao processo; API, banco, fila e consumidor
+estavam ativos. Não houve isolamento dos demais processos da máquina.
+A medição inclui criação do pool, comunicação e encerramento, alternando
+a ordem sequencial/paralelo entre repetições.
+
+| Repetição | Sequencial (s) | Paralelo (s) | Ganho | Equivalência |
+|---|---:|---:|---:|---|
+| 1 | 1,6259 | 1,2602 | 1,290× | sim |
+| 2 | 1,6487 | 1,0319 | 1,598× | sim |
+| 3 | 1,6330 | 1,2806 | 1,275× | sim |
+| Média dos tempos | 1,6359 | 1,1909 | **1,374×** | sim |
+
+O paralelo reduziu o tempo médio em aproximadamente 27,2%. A eficiência
+relativa a quatro processos foi 34,3%. Criação dos processos, comunicação,
+agregação e competição por recursos limitam o ganho; suas parcelas não foram
+medidas isoladamente. O retrato difere dos 41 assentos livres do ensaio de
+17/11, portanto a diferença de ganho não permite concluir regressão de código.
+[Resultados completos e ambiente](../artifacts/entrega-2/revisao-2026-11-26-simulacao.json).
+
+Comando executado dentro do container da API:
+
+```sh
+python -m scripts.benchmark --url http://localhost:5000 --count 20000 --groups 80 --repeats 3 --processes 4 --output /tmp/revisao-simulacao.json
+```
+
+## Medições anteriores
+
 Execuções de 16/11/2026 em ambiente local, sem containers, na máquina do
 usuário: Windows 11 build 26200, Python 3.14.10, Intel Core i7-13650HX
 (14 núcleos / 20 threads lógicas), 16.849.256.448 bytes de RAM física reportada
@@ -112,8 +144,11 @@ python -m scripts.benchmark --url http://localhost:5000 --count 20000 --groups 8
 ```
 
 O script lê uma única fotografia da API antes das repetições. A página usa
-esse mesmo cálculo com uma repetição para demonstração; não substitui o ensaio
-de três repetições. Para medir dentro do container:
+esse mesmo cálculo e permite escolher uma repetição para demonstração ou três
+para benchmark. Também permite comparar a carga curta de 100 cenários com a
+carga de 20.000. Os resultados atuais ficam separados dos registros históricos
+e podem ser baixados em JSON, incluindo o ambiente informado pela API.
+Para medir dentro do container:
 
 ```sh
 docker compose exec -T api python -m scripts.benchmark --url http://localhost:5000 --repeats 3 --output /tmp/simulacao.json
