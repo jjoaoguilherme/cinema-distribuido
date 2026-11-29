@@ -4,6 +4,8 @@ Projeto acadêmico de Sistemas Distribuídos. Uma sessão fixa com 48 assentos:
 seis fileiras (A–F), oito lugares em cada uma. Consulta, reserva por nome e
 comprovante simples. Sem login, pagamento, catálogo ou cancelamento.
 
+[Registro de uso de IA — Entrega 2](docs/uso-ia.md).
+
 **Estado verificado em 26/11/2026:** **32 testes aprovados, nenhum ignorado**,
 com PostgreSQL e RabbitMQ reais em banco e fila exclusivos de teste.
 A parada e recuperação do consumidor foi repetida: duas reservas confirmadas
